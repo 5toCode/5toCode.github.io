@@ -7,15 +7,108 @@ import SiteFooter from '../components/SiteFooter.astro';
 const posts = (await getCollection('writing', ({ data }) => data.draft !== true))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const contactHref =
+  'mailto:mike@5tocode.dev?subject=' + encodeURIComponent('AI assistants for my business');
+
+/* ── Results — all figures from the live system ─────────────────── */
+const stats = [
+  { value: '1,000+',    label: 'receipts, documents and photos processed' },
+  { value: '$27,471',   label: 'sorted into Schedule E categories this year, across 151 items' },
+  { value: '10–15 hrs', label: 'saved every month' },
+  { value: '$1,000s',   label: 'recovered in refunds and returns' },
+];
+
+/* ── The four assistants ─────────────────────────────────────────── */
+const assistants = [
+  {
+    n: '01',
+    icon: 'receipt_long',
+    name: 'Taxes & bookkeeping',
+    job: 'Captures receipts from email, a forwarding address or chat, checks them for duplicates, and sorts them into Schedule E categories for my rental property.',
+    inputs: ['Email', 'Forwarding address', 'Chat'],
+    result: '151 items · $27,471 this year',
+  },
+  {
+    n: '02',
+    icon: 'inventory_2',
+    name: 'Home inventory',
+    job: 'Turns order emails and photos into insurance-ready records with serial numbers, warranties and archived receipts — and reminds me before return windows close.',
+    inputs: ['Order emails', 'Photos'],
+    result: 'Insurance-ready records',
+  },
+  {
+    n: '03',
+    icon: 'home_repair_service',
+    name: 'Home maintenance',
+    job: 'Keeps recurring upkeep on schedule with tasks in Todoist, a running tracker and a weekly digest so nothing slips.',
+    inputs: ['Todoist', 'Tracker'],
+    result: '23 recurring tasks · weekly digest',
+  },
+  {
+    n: '04',
+    icon: 'assignment_return',
+    name: 'Refunds & returns',
+    job: "Pulls the order details, checks the company's return policy and drafts the claim. I review it and approve before anything is sent.",
+    inputs: ['Order details', 'Company policy'],
+    result: 'Thousands recovered',
+  },
+];
+
+/* ── How each workflow runs ──────────────────────────────────────── */
+const flow = [
+  { step: 'Capture', icon: 'inbox',          text: 'Email, a forwarding address, chat or a photo.' },
+  { step: 'Check',   icon: 'fact_check',     text: 'Dedupe and match against records and policy.' },
+  { step: 'Draft',   icon: 'edit_note',      text: 'Categorize, build the record or write the claim.' },
+  { step: 'Approve', icon: 'verified_user',  text: 'Nothing goes out without a human yes.', gate: true },
+  { step: 'Log',     icon: 'history',        text: 'Every change is recorded.' },
+];
+
+/* ── Guardrails ──────────────────────────────────────────────────── */
+const guardrails = [
+  {
+    icon: 'key',
+    title: 'Least privilege',
+    text: 'Each assistant gets only the access its job needs. One narrow job, one narrow set of permissions.',
+  },
+  {
+    icon: 'how_to_reg',
+    title: 'Human approval',
+    text: 'Nothing goes out without my approval. The assistants do the legwork and draft; a person makes the call.',
+  },
+  {
+    icon: 'credit_card_off',
+    title: 'No stored card numbers',
+    text: 'Card numbers are never stored. Receipts and records are kept; payment details are not.',
+  },
+  {
+    icon: 'manage_search',
+    title: 'Every change logged',
+    text: 'Every change is logged, so there is always a record of what an assistant did and when.',
+  },
+];
+
+/* ── Small-business offer ────────────────────────────────────────── */
+const fits = [
+  { icon: 'receipt_long',      text: 'Receipts, expenses and bookkeeping prep' },
+  { icon: 'inventory_2',       text: 'Inventory, warranties and asset records' },
+  { icon: 'event_repeat',      text: 'Recurring maintenance and operations tasks' },
+  { icon: 'assignment_return', text: 'Refunds, returns and vendor claims' },
+];
+
+const approach = [
+  { n: '1', title: 'Find the hours',      text: 'Pick the repetitive back-office work that costs you the most time each month.' },
+  { n: '2', title: 'Build it narrow',     text: 'One assistant, one job, scoped to only the access that job needs.' },
+  { n: '3', title: 'Keep a human in the loop', text: 'Approvals on anything that goes out. Every change logged.' },
+  { n: '4', title: 'Measure the return',  text: 'Track the hours and dollars it actually gives back.' },
+];
 ---
 
 <BaseLayout
-  title="Mike Roberts — Cloud Security, AI, Builder"
-  description="Engineering Manager at Google. Cloud security practitioner. Builder of AI-assisted iOS apps. Writing about AI and cybersecurity. Based in Atlanta."
+  title="Mike Roberts — Secure AI Agents That Do Real Work"
+  description="I build agentic AI workflows that save real hours — with the security guardrails I advise customers on as a Manager of Customer Engineering at Google's Wiz division. Now helping small businesses do the same."
 >
   <div class="page-wrap">
-
-    <!-- Ambient decorative background (grid + gradient blob) -->
     <div class="ambient-bg" aria-hidden="true">
       <div class="ambient-grid"></div>
       <div class="ambient-blob"></div>
@@ -23,115 +116,330 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
 
     <SiteHeader />
 
-    <main class="main-content">
+    <main>
 
-      <!-- ── Hero / Who I Am ───────────────────────────────────── -->
-      <section class="hero" id="who-i-am">
-        <div class="hero__content tech-line">
-
-          <div class="hero__name-block">
-            <p class="hero__hi">Hi, I'm</p>
-            <h1 class="hero__name">Mike Roberts</h1>
+      <!-- ── Hero ─────────────────────────────────────────────────── -->
+      <section class="hero container" id="top">
+        <div class="hero__copy">
+          <p class="eyebrow">AI agents · Security · Real results</p>
+          <h1 class="hero__title">
+            AI agents that do real work. <em>Guardrails that hold.</em>
+          </h1>
+          <p class="hero__lede">
+            By day I lead a customer engineering team securing AI at Google's Wiz division.
+            On my own time I built four AI assistants that run the back office of my home and
+            rental property business — and saved <strong>10–15 hours a month</strong> doing it.
+          </p>
+          <p class="hero__lede hero__lede--sub">
+            Now I help small businesses get the same time savings, without the security risks.
+          </p>
+          <div class="hero__actions">
+            <a href="#work-with-me" class="btn btn--primary">
+              Talk about your workflow
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#system" class="btn btn--ghost">See the system</a>
           </div>
+        </div>
 
-          <div class="terminal-block glass-panel">
-            <div class="terminal-text">
-              <span class="terminal-prompt">&gt;</span>
-              <span>
-                Customer Engineering Manager @ Google<br />
-                cloud security · ai · builder
-              </span>
+        <!-- Signature visual: the approval gate -->
+        <figure class="queue" aria-label="Illustration of an assistant's approval queue">
+          <div class="queue__card">
+            <div class="queue__bar">
+              <span class="queue__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="queue__title">approval queue</span>
+              <span class="chip chip--amber">1 waiting</span>
             </div>
-          </div>
 
-          <div class="hero__body">
-            <div class="location-badge">based in atlanta, georgia</div>
-            <p>
-              I lead a team of Customer Engineers at Google supporting Wiz, the cloud security
-              platform Google acquired earlier this year. I've worked in technology for two
-              decades, with a focus on cloud security for the past several years.
-            </p>
-            <p>
-              Outside of work, I use AI coding tools to build apps such as a privacy-first interval
-              timer called TrainIQ and a strength training app called StrengthIQ. Both are built
-              around a simple rule: your data stays on your device.
-            </p>
-            <p>
-              I write about AI, security, and the patterns I observe at the intersection of both.
-              I'm increasingly interested in teaching — specifically at the intersection of AI and
-              cybersecurity, where I think the knowledge gap is widest and growing fastest.
-            </p>
-          </div>
-        </div>
+            <div class="queue__item">
+              <div class="queue__item-head">
+                <span class="queue__agent">
+                  <span class="material-symbols-outlined" aria-hidden="true">assignment_return</span>
+                  Refunds &amp; returns
+                </span>
+                <span class="queue__time">just now</span>
+              </div>
+              <p class="queue__what">Return claim drafted</p>
+              <ol class="queue__steps">
+                <li class="is-done"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Order details pulled</li>
+                <li class="is-done"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Return policy checked</li>
+                <li class="is-done"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Claim drafted</li>
+                <li class="is-wait"><span class="material-symbols-outlined" aria-hidden="true">pending</span>Waiting for your approval</li>
+              </ol>
+              <div class="queue__buttons" aria-hidden="true">
+                <span class="queue__btn queue__btn--yes">Approve &amp; send</span>
+                <span class="queue__btn">Edit</span>
+              </div>
+            </div>
 
-        <div class="hero__deco" aria-hidden="true">
-          <div class="hero__deco-blob"></div>
+            <ul class="queue__log" aria-label="Recent activity">
+              <li><span class="log-tag">bookkeeping</span>Receipt captured · duplicate check passed · categorized</li>
+              <li><span class="log-tag">inventory</span>Order email → record with serial &amp; warranty</li>
+              <li><span class="log-tag">maintenance</span>Weekly digest ready</li>
+            </ul>
+          </div>
+          <figcaption class="queue__caption">
+            Illustration. Every outbound action waits for a human sign-off, and every change is logged.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ── Results ───────────────────────────────────────────────── -->
+      <section class="results" aria-labelledby="results-title">
+        <div class="container">
+          <h2 class="sr-only" id="results-title">Results after nine months</h2>
+          <p class="results__kicker">
+            <span class="live-dot" aria-hidden="true"></span>
+            Nine months in production · started February 2026
+          </p>
+          <dl class="stats">
+            {stats.map(({ value, label }) => (
+              <div class="stat">
+                <dt class="stat__value">{value}</dt>
+                <dd class="stat__label">{label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <!-- ── What I Build ──────────────────────────────────────── -->
-      <section class="apps-section" id="what-i-build">
-        <div class="apps-header">
-          <h2 class="section-title">What I Build</h2>
-          <p class="section-sub">Apps for people who take privacy seriously</p>
+      <!-- ── The System ────────────────────────────────────────────── -->
+      <section class="section container" id="system">
+        <header class="section__head">
+          <p class="eyebrow">The system</p>
+          <h2 class="section__title">Four assistants. Each with one narrow job.</h2>
+          <p class="section__intro">
+            In February 2026 I started building AI assistants to run the back office of my life.
+            They began on OpenClaw and now run on Grok Bot. None of them tries to do everything —
+            each one owns a single workflow end to end.
+          </p>
+        </header>
+
+        <div class="agents">
+          {assistants.map(a => (
+            <article class="agent">
+              <div class="agent__top">
+                <span class="agent__icon material-symbols-outlined" aria-hidden="true">{a.icon}</span>
+                <span class="agent__n">{a.n}</span>
+              </div>
+              <h3 class="agent__name">{a.name}</h3>
+              <p class="agent__job">{a.job}</p>
+              <div class="agent__meta">
+                <div class="agent__inputs">
+                  <span class="agent__meta-label">Inputs</span>
+                  <ul>
+                    {a.inputs.map(i => <li>{i}</li>)}
+                  </ul>
+                </div>
+                <p class="agent__result">
+                  <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
+                  {a.result}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
 
-        <div class="app-cards">
-          <a href="/trainiq/" class="app-card glass-card">
-            <span class="app-card__icon material-symbols-outlined" aria-hidden="true">timer</span>
-            <h3 class="app-card__name">TrainIQ</h3>
-            <p class="app-card__desc">A privacy-first interval timer. No ads, no tracking, all on-device.</p>
-            <span class="app-card__cta">
-              VIEW APP
-              <span class="material-symbols-outlined app-card__arrow" aria-hidden="true">arrow_forward</span>
-            </span>
-          </a>
-
-          <a href="/strengthiq/" class="app-card glass-card">
-            <span class="app-card__icon material-symbols-outlined" aria-hidden="true">fitness_center</span>
-            <h3 class="app-card__name">StrengthIQ</h3>
-            <p class="app-card__desc">A strength training log. Workout data never leaves your device.</p>
-            <span class="app-card__cta">
-              VIEW APP
-              <span class="material-symbols-outlined app-card__arrow" aria-hidden="true">arrow_forward</span>
-            </span>
-          </a>
+        <!-- Workflow -->
+        <div class="flow" aria-labelledby="flow-title">
+          <h3 class="flow__title" id="flow-title">How every workflow runs</h3>
+          <ol class="flow__steps">
+            {flow.map((f, i) => (
+              <li class:list={['flow__step', { 'flow__step--gate': f.gate }]}>
+                <span class="flow__num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="flow__icon material-symbols-outlined" aria-hidden="true">{f.icon}</span>
+                <span class="flow__name">{f.step}</span>
+                <span class="flow__text">{f.text}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <!-- ── Writing ───────────────────────────────────────────── -->
-      <section class="writing-section tech-line" id="writing">
-        <div class="writing-header">
-          <h2 class="section-title">Writing</h2>
-          <p class="section-sub">Notes on AI, security, and building things.</p>
+      <!-- ── Guardrails ────────────────────────────────────────────── -->
+      <section class="guardrails" id="guardrails">
+        <div class="container guardrails__inner">
+          <header class="section__head guardrails__head">
+            <p class="eyebrow">Guardrails</p>
+            <h2 class="section__title">Built the way I'd advise a customer.</h2>
+            <p class="section__intro">
+              My day job is briefing organizations on AI threat readiness and defense. An assistant
+              with access to your inbox, your records and your money is exactly the kind of thing
+              I tell them to lock down. So I held my own system to the same standard.
+            </p>
+          </header>
+
+          <ul class="rails">
+            {guardrails.map(g => (
+              <li class="rail">
+                <span class="rail__icon material-symbols-outlined" aria-hidden="true">{g.icon}</span>
+                <div>
+                  <h3 class="rail__title">{g.title}</h3>
+                  <p class="rail__text">{g.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
+
+      <!-- ── About ─────────────────────────────────────────────────── -->
+      <section class="section container about" id="about">
+        <div class="about__photo">
+          <img
+            src="/img/mike-headshot-900.jpg"
+            alt="Mike Roberts"
+            width="838"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow">About</p>
+          <h2 class="section__title">My day job is securing AI.</h2>
+          <p>
+            I'm a Manager of Customer Engineering at Google's Wiz division, where I lead a team of
+            customer engineers focused on cybersecurity and securing AI. I brief organizations
+            across the East Coast on AI threat readiness and defense, present parts of our roadmap,
+            and bring their feedback back to the product team.
+          </p>
+          <p>
+            Before Google, I spent about four years as an application security expert at Palo Alto
+            Networks, where I hosted weekly workshops and ask-me-anything sessions for engineers.
+          </p>
+          <p>
+            That's the lens I bring to building with AI: agents are only worth it if they create
+            real value <em>and</em> you can trust what they're allowed to do.
+          </p>
+
+          <ul class="creds">
+            <li>
+              <span class="creds__org">Google · Wiz</span>
+              <span class="creds__role">Manager, Customer Engineering — securing AI</span>
+            </li>
+            <li>
+              <span class="creds__org">Palo Alto Networks</span>
+              <span class="creds__role">Application security expert · ~4 years</span>
+            </li>
+            <li>
+              <span class="creds__org">Atlanta, GA</span>
+              <span class="creds__role">Two decades in technology</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── Work with me ──────────────────────────────────────────── -->
+      <section class="offer" id="work-with-me">
+        <div class="container">
+          <div class="offer__card">
+            <div class="offer__intro">
+              <p class="eyebrow">For small businesses</p>
+              <h2 class="section__title offer__title">Get the hours back. <em>Skip the risk.</em></h2>
+              <p class="offer__lede">
+                If your team loses hours every month to receipts, records, follow-ups and claims,
+                an AI assistant can take that work off your plate. I'll help you build one that's
+                useful from day one and doesn't open a new security hole.
+              </p>
+
+              <h3 class="offer__sub">Good first candidates</h3>
+              <ul class="fits">
+                {fits.map(f => (
+                  <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">{f.icon}</span>
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="offer__actions">
+                <a href={contactHref} class="btn btn--primary">
+                  Start a conversation
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                </a>
+                <a href="https://www.linkedin.com/in/mrobertsjr/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+                  Connect on LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <ol class="approach" aria-label="How I work">
+              {approach.map(s => (
+                <li class="approach__step">
+                  <span class="approach__n">{s.n}</span>
+                  <div>
+                    <h4 class="approach__title">{s.title}</h4>
+                    <p class="approach__text">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Writing ───────────────────────────────────────────────── -->
+      <section class="section container" id="writing">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">Writing</p>
+            <h2 class="section__title">Notes on AI agents and security.</h2>
+          </div>
+          <a href="/writing/" class="text-link">
+            All writing
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </header>
 
         {posts.length === 0 ? (
           <p class="writing-empty">No articles yet — check back soon.</p>
         ) : (
-          <div class="writing-list">
+          <div class="posts" style={`--post-cols: ${posts.length}`}>
             {posts.map(post => {
               const date = post.data.pubDate.toLocaleDateString('en-US', {
-                year: 'numeric', month: 'long', day: 'numeric',
+                year: 'numeric', month: 'short', day: 'numeric',
               });
               return (
-                <a href={`/writing/${post.id}/`} class="writing-item">
-                  <time class="writing-item__date" datetime={post.data.pubDate.toISOString()}>
-                    {date}
-                  </time>
-                  <h3 class="writing-item__title">{post.data.title}</h3>
-                  <p class="writing-item__desc">{post.data.description}</p>
-                  <div class="writing-item__rule" aria-hidden="true"></div>
+                <a href={`/writing/${post.id}/`} class="post">
+                  <time class="post__date" datetime={post.data.pubDate.toISOString()}>{date}</time>
+                  <h3 class="post__title">{post.data.title}</h3>
+                  <p class="post__desc">{post.data.description}</p>
+                  <span class="post__more">
+                    Read
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  </span>
                 </a>
               );
             })}
           </div>
         )}
+      </section>
 
-        <a href="/writing/" class="see-all-link">
-          See all writing
-          <span class="material-symbols-outlined see-all-link__arrow" aria-hidden="true">arrow_forward</span>
-        </a>
+      <!-- ── Also built ────────────────────────────────────────────── -->
+      <section class="section section--tight container" id="apps">
+        <header class="section__head">
+          <p class="eyebrow">Also built with AI</p>
+          <h2 class="section__title section__title--sm">Privacy-first iOS apps</h2>
+        </header>
+        <div class="apps">
+          <a href="/trainiq/" class="app">
+            <span class="app__icon material-symbols-outlined" aria-hidden="true">timer</span>
+            <div>
+              <h3 class="app__name">TrainIQ</h3>
+              <p class="app__desc">An interval timer. No ads, no tracking, all on-device.</p>
+            </div>
+            <span class="app__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </a>
+          <a href="/strengthiq/" class="app">
+            <span class="app__icon material-symbols-outlined" aria-hidden="true">fitness_center</span>
+            <div>
+              <h3 class="app__name">StrengthIQ</h3>
+              <p class="app__desc">A strength training log. Workout data never leaves your device.</p>
+            </div>
+            <span class="app__arrow material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
       </section>
 
     </main>
@@ -141,19 +449,26 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
 </BaseLayout>
 
 <style>
-  /* ── Page wrapper ─────────────────────────────────────────────── */
+  /* ── Page shell ───────────────────────────────────────────────── */
   .page-wrap {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    padding-top: 100px;
+    padding-top: 72px;
     position: relative;
+    overflow-x: clip;
   }
 
-  /* ── Ambient background layers ────────────────────────────────── */
+  main {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
   .ambient-bg {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 900px;
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
@@ -165,380 +480,1101 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
   }
 
   .ambient-blob {
     position: absolute;
-    top: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 800px;
-    height: 600px;
+    top: -160px;
+    right: -120px;
+    width: 760px;
+    height: 620px;
     background: radial-gradient(ellipse at center, var(--blob-color), transparent 70%);
-    border-radius: 50%;
-    filter: blur(80px);
+    filter: blur(60px);
   }
 
-  /* ── Main content (above ambient bg) ─────────────────────────── */
-  .main-content {
-    flex: 1;
-    max-width: 1280px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 3rem 1.25rem 2rem;
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ── Shared section type ──────────────────────────────────────── */
+  .section {
+    padding-top: 5rem;
+    padding-bottom: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .section { padding-top: 7.5rem; }
+  }
+
+  .section--tight { padding-bottom: 5rem; }
+
+  .section__head {
     display: flex;
     flex-direction: column;
-    gap: 4rem;                /* tighter on mobile */
-    position: relative;
-    z-index: 1;
+    gap: 1rem;
+    max-width: 720px;
+    margin-bottom: 2.75rem;
   }
 
-  @media (min-width: 768px) {
-    .main-content {
-      padding: 5rem 1.5rem 3rem;
-      gap: 6rem;              /* restore full gap on desktop */
-    }
+  .section__head--row {
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
   }
 
-  /* ── Shared section typography ────────────────────────────────── */
-  .section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
+  .section__head--row > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .section__title {
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
     color: var(--text-heading);
-    margin: 0 0 0.5rem;
-    line-height: 1.1;
-  }
-
-  @media (min-width: 768px) {
-    .section-title { font-size: 2.25rem; }
-  }
-
-  .section-sub {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
     margin: 0;
-    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .section__title em,
+  .hero__title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section__title--sm { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+
+  .section__intro {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .text-link .material-symbols-outlined {
+    font-size: 1.05rem;
+    transition: transform 0.2s;
+  }
+
+  .text-link:hover .material-symbols-outlined { transform: translateX(3px); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .chip--amber {
+    color: var(--amber);
+    background: var(--amber-subtle-bg);
+    border: 1px solid var(--amber-subtle-bd);
   }
 
   /* ── Hero ─────────────────────────────────────────────────────── */
   .hero {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
     align-items: center;
-    min-height: 40vh;         /* shorter on mobile */
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 980px) {
     .hero {
-      grid-template-columns: 7fr 3fr;
-      gap: 3rem;
-      min-height: 55vh;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4rem;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
     }
   }
 
-  .hero__content {
+  .hero__copy {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
-    padding-left: 1.5rem;
+    gap: 1.5rem;
   }
 
-  .hero__name-block {
+  .hero__title {
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 7.2vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .hero__title em { display: inline; }
+
+  .hero__lede {
+    margin: 0;
+    max-width: 580px;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .hero__lede strong { color: var(--text-heading); }
+
+  .hero__lede--sub {
+    color: var(--text-heading);
+    font-weight: 500;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Approval-queue visual */
+  .queue {
+    margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.85rem;
   }
 
-  .hero__hi {
-    font-family: 'Space Grotesk', sans-serif;
+  .queue__card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-mid);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .queue__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-raised);
+  }
+
+  .queue__dots { display: flex; gap: 5px; }
+
+  .queue__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--border-mid);
+  }
+
+  .queue__title {
+    flex: 1;
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .queue__item {
+    margin: 1rem;
+    padding: 1.1rem 1.15rem 1.15rem;
+    border-radius: 12px;
+    border: 1px solid var(--amber-subtle-bd);
+    background: linear-gradient(180deg, var(--amber-subtle-bg), transparent 70%);
+  }
+
+  .queue__item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .queue__agent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .queue__agent .material-symbols-outlined { font-size: 1rem; color: var(--amber); }
+
+  .queue__time {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  .queue__what {
+    margin: 0.55rem 0 0.85rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .queue__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .queue__steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .queue__steps .material-symbols-outlined { font-size: 1.1rem; }
+  .queue__steps .is-done .material-symbols-outlined { color: var(--accent); }
+
+  .queue__steps .is-wait {
+    color: var(--amber);
+    font-weight: 500;
+  }
+
+  .queue__steps .is-wait .material-symbols-outlined {
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+
+  .queue__buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .queue__btn {
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid var(--border-mid);
+    color: var(--text-muted);
+  }
+
+  .queue__btn--yes {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .queue__log {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 1.1rem 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .queue__log li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-top: 1px dashed var(--border-mid);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .queue__log li:first-child { border-top: none; }
+
+  .log-tag {
+    flex-shrink: 0;
+    min-width: 6.9rem;
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  .queue__caption {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    padding: 0 0.25rem;
+  }
+
+  /* ── Results band ─────────────────────────────────────────────── */
+  .results {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-section);
+    padding: 2.5rem 0;
+  }
+
+  .results__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.75rem;
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-subtle-bg);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+    margin: 0;
+  }
+
+  @media (min-width: 860px) {
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--accent-subtle-bd);
+  }
+
+  .stat__value {
+    font-family: var(--ff-display);
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    line-height: 1;
+    color: var(--text-heading);
+    font-variant-numeric: lining-nums;
+  }
+
+  .stat__label {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  /* ── Agents grid ──────────────────────────────────────────────── */
+  .agents {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 720px) {
+    .agents { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  }
+
+  .agent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1.6rem;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .agent:hover {
+    border-color: var(--accent-subtle-bd);
+    transform: translateY(-2px);
+  }
+
+  .agent__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .agent__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-subtle-bg);
+    border: 1px solid var(--accent-subtle-bd);
+    color: var(--accent);
+    font-size: 1.4rem;
+  }
+
+  .agent__n {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .agent__name {
+    margin: 0.35rem 0 0;
     font-size: 1.25rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-heading);
+  }
+
+  .agent__job {
+    margin: 0;
+    flex: 1;
+    font-size: 0.975rem;
+    line-height: 1.65;
     color: var(--text-muted);
-    margin: 0;
   }
 
-  .hero__name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.5rem, 7vw, 3.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    color: var(--name-color);
-    text-shadow: 0 0 40px var(--name-glow);
-    margin: 0;
-  }
-
-  /* Terminal block */
-  .terminal-block {
-    padding: 1rem 1.25rem;
-    border-left: 3px solid var(--accent);
-    border-radius: 2px;
-    display: block;           /* block so long text wraps on narrow screens */
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .terminal-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem;
-    color: var(--text-dim);
-    line-height: 1.7;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    margin: 0;
-  }
-
-  .terminal-prompt {
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  /* Hero body + badge */
-  .hero__body {
+  .agent__meta {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    color: var(--text-muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    max-width: 660px;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-top: 1rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--border);
   }
 
-  .hero__body p { margin: 0; }
-
-  .location-badge {
-    display: inline-block;
-    align-self: flex-start;
-    background: var(--accent-subtle-bg);
-    color: var(--accent);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--accent-subtle-bd);
-    border-radius: 2px;
-    margin-bottom: 0.25rem;
+  .agent__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
-  /* Decorative blob (desktop) */
-  .hero__deco {
-    display: none;
-    justify-content: center;
+  .agent__meta-label {
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .agent__inputs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .agent__inputs li {
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+
+  .agent__result {
+    display: inline-flex;
     align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-family: var(--ff-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  .agent__result .material-symbols-outlined { font-size: 1rem; }
+
+  /* ── Workflow ─────────────────────────────────────────────────── */
+  .flow {
+    margin-top: 3.5rem;
+  }
+
+  .flow__title {
+    margin: 0 0 1.25rem;
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .flow__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--border-mid);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-surface);
   }
 
   @media (min-width: 900px) {
-    .hero__deco { display: flex; }
+    .flow__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
 
-  .hero__deco-blob {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, var(--accent-subtle-bg), transparent 70%);
-    filter: blur(30px);
+  .flow__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "icon name"
+      "icon text";
+    align-content: start;
+    column-gap: 0.9rem;
+    row-gap: 0.15rem;
+    padding: 1.15rem 1.25rem;
+    border-top: 1px solid var(--border);
   }
 
-  /* ── Apps Section ─────────────────────────────────────────────── */
-  .apps-section {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    padding: 2.5rem 1.25rem;
-    margin: 0 -1.25rem;
+  .flow__step:first-child { border-top: none; }
+
+  @media (min-width: 900px) {
+    .flow__step {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "icon"
+        "name"
+        "text";
+      row-gap: 0.4rem;
+      padding: 1.5rem 1.25rem 1.6rem;
+      border-top: none;
+      border-left: 1px solid var(--border);
+    }
+    .flow__step:first-child { border-left: none; }
+
+    /* chevrons between steps */
+    .flow__step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -7px;
+      width: 12px;
+      height: 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-mid);
+      border-right: 1px solid var(--border-mid);
+      transform: translateY(-50%) rotate(45deg);
+      z-index: 1;
+    }
+  }
+
+  .flow__num {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.25rem;
+    font-family: var(--ff-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+  }
+
+  .flow__icon {
+    grid-area: icon;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-top: 0.1rem;
+  }
+
+  .flow__name {
+    grid-area: name;
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .flow__text {
+    grid-area: text;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .flow__step--gate {
+    background: var(--amber-subtle-bg);
+  }
+
+  .flow__step--gate .flow__icon,
+  .flow__step--gate .flow__name { color: var(--amber); }
+
+  @media (min-width: 900px) {
+    .flow__step--gate:not(:last-child)::after {
+      background: color-mix(in srgb, var(--bg-surface) 88%, var(--amber));
+    }
+  }
+
+  /* ── Guardrails ───────────────────────────────────────────────── */
+  .guardrails {
+    margin-top: 6rem;
+    padding: 5rem 0;
     background: var(--bg-section);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
 
   @media (min-width: 768px) {
-    .apps-section {
-      gap: 3rem;
-      padding: 4rem 3rem;
-      margin: 0 -1.5rem;
+    .guardrails { margin-top: 7.5rem; padding: 6.5rem 0; }
+  }
+
+  .guardrails__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 980px) {
+    .guardrails__inner {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    .guardrails__head {
+      position: sticky;
+      top: 110px;
+      margin-bottom: 0;
     }
   }
 
-  .apps-header {
-    text-align: center;
+  .rails {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.85rem;
   }
 
-  .app-cards {
+  .rail {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1.4rem 1.5rem;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+  }
+
+  .rail__icon {
+    flex-shrink: 0;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    max-width: 860px;
-    margin: 0 auto;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent-subtle-bg);
+    color: var(--accent);
+    font-size: 1.3rem;
+  }
+
+  .rail__title {
+    margin: 0.15rem 0 0.3rem;
+    font-size: 1.075rem;
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .rail__text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  /* ── About ────────────────────────────────────────────────────── */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: 4.5rem;
+    }
+  }
+
+  .about__photo {
+    max-width: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-mid);
+    background: #000;
+    box-shadow: var(--shadow-card);
+  }
+
+  .about__photo img {
     width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.5;
+    object-fit: cover;
+    object-position: center 20%;
   }
 
-  @media (min-width: 600px) {
-    .app-cards { grid-template-columns: 1fr 1fr; }
-  }
-
-  .app-card {
-    position: relative;
+  .about__copy {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 2rem;
-    border-radius: 4px;
-    text-decoration: none;
-    color: inherit;
-    overflow: hidden;
+    gap: 1rem;
   }
 
-  .app-card__icon {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 4rem;
-    color: var(--accent);
-    opacity: 0.07;
-    transition: opacity 0.3s;
-    pointer-events: none;
-    font-variation-settings: 'FILL' 0, 'wght' 200;
-  }
+  .about__copy .section__title { margin-bottom: 0.5rem; }
 
-  .app-card:hover .app-card__icon { opacity: 0.18; }
-
-  .app-card__name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-heading);
+  .about__copy p:not(.eyebrow) {
     margin: 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .app-card__desc {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
     color: var(--text-muted);
-    margin: 0;
-    line-height: 1.6;
-    flex-grow: 1;
-    position: relative;
-    z-index: 1;
+    max-width: 640px;
   }
 
-  .app-card__cta {
+  .about__copy em {
+    font-style: italic;
+    color: var(--text-heading);
+  }
+
+  .creds {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .creds li {
     display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .creds__org {
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .creds__role {
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    align-self: center;
+  }
+
+  /* ── Offer ────────────────────────────────────────────────────── */
+  .offer {
+    padding-top: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .offer { padding-top: 7.5rem; }
+  }
+
+  .offer__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 2rem 1.4rem;
+    border-radius: 24px;
+    background:
+      radial-gradient(120% 80% at 100% 0%, var(--accent-subtle-bg), transparent 60%),
+      var(--bg-surface);
+    border: 1px solid var(--accent-subtle-bd);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 768px) {
+    .offer__card { padding: 3.25rem; }
+  }
+
+  @media (min-width: 1000px) {
+    .offer__card {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4rem;
+    }
+  }
+
+  .offer__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .offer__lede {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .offer__sub {
+    margin: 0.75rem 0 0;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 0.75rem;
-    position: relative;
-    z-index: 1;
-    transition: color 0.2s;
-  }
-
-  .app-card:hover .app-card__cta { color: var(--accent-hi); }
-
-  .app-card__arrow { font-size: 1rem; }
-
-  /* ── Writing Section ──────────────────────────────────────────── */
-  .writing-section {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    padding-left: 1.5rem;
-    max-width: 720px;
-  }
-
-  .writing-header {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .writing-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .writing-item {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    padding: 1.5rem 0;
-  }
-
-  .writing-item__date {
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
     color: var(--text-dim);
-    opacity: 0.8;
-    margin-bottom: 0.5rem;
   }
 
-  .writing-item__title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.2rem;
+  .fits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  @media (min-width: 600px) {
+    .fits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .fits li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .fits .material-symbols-outlined {
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+
+  .offer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .approach {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+  }
+
+  .approach__step {
+    display: flex;
+    gap: 1.1rem;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .approach__step:first-child { border-top: none; padding-top: 0; }
+
+  .approach__n {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-subtle-bd);
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .approach__title {
+    margin: 0.2rem 0 0.25rem;
+    font-size: 1.02rem;
     font-weight: 600;
     color: var(--text-heading);
-    margin: 0 0 0.5rem;
-    line-height: 1.3;
+  }
+
+  .approach__text {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  /* ── Writing ──────────────────────────────────────────────────── */
+  .posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 860px) {
+    .posts { grid-template-columns: repeat(var(--post-cols, 3), minmax(0, 1fr)); gap: 1.25rem; }
+  }
+
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .post:hover {
+    border-color: var(--accent-subtle-bd);
+    transform: translateY(-2px);
+  }
+
+  .post__date {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+
+  .post__title {
+    margin: 0;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--text-heading);
     transition: color 0.2s;
   }
 
-  .writing-item:hover .writing-item__title { color: var(--accent); }
+  .post:hover .post__title { color: var(--accent); }
 
-  .writing-item__desc {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    color: var(--text-muted);
+  .post__desc {
     margin: 0;
+    flex: 1;
+    font-size: 0.92rem;
     line-height: 1.6;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
-  .writing-item__rule {
-    height: 1px;
-    background: var(--border);
-    margin-top: 1.5rem;
-    transition: background 0.2s;
+  .post__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent);
   }
 
-  .writing-item:hover .writing-item__rule { background: var(--accent-subtle-bd); }
+  .post__more .material-symbols-outlined { font-size: 1rem; }
 
   .writing-empty {
     color: var(--text-muted);
     font-style: italic;
   }
 
-  .see-all-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-decoration: none;
-    transition: color 0.2s;
+  /* ── Apps ─────────────────────────────────────────────────────── */
+  .apps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
-  .see-all-link:hover { color: var(--accent-hi); }
+  @media (min-width: 720px) {
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
-  .see-all-link__arrow { font-size: 1rem; }
+  .app {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.25s;
+  }
+
+  .app:hover { border-color: var(--accent-subtle-bd); }
+
+  .app__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    color: var(--text-heading);
+    font-size: 1.35rem;
+  }
+
+  .app > div { flex: 1; }
+
+  .app__name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .app__desc {
+    margin: 0.15rem 0 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .app__arrow {
+    color: var(--text-dim);
+    transition: color 0.2s, transform 0.2s;
+  }
+
+  .app:hover .app__arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
 </style>
