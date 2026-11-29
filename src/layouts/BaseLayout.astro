@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Mike Roberts — Engineering Manager, Cloud Security at Google. Builder of AI-assisted iOS apps. Writing about AI and cybersecurity.',
+  description = 'Mike Roberts builds secure AI agents and agentic workflows that save real hours. Manager of Customer Engineering at Google (Wiz), focused on securing AI.',
 } = Astro.props;
 ---
 
@@ -21,23 +21,28 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Mike Roberts — Writing" href="/rss.xml" />
 
-    <!-- Fonts: Space Grotesk (headings) · JetBrains Mono (tech labels) · Inter (body) -->
+    <!-- Fonts: Instrument Serif (display) · Inter (body) · JetBrains Mono (data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Material Symbols (for UI icons) -->
+    <!-- Material Symbols (UI icons) -->
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Font Awesome 6 (for social brand icons) -->
+    <!-- Font Awesome 6 (social brand icons) -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"

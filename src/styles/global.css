@@ -1,123 +1,129 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans:    "Inter", sans-serif;
-  --font-mono:    "JetBrains Mono", monospace;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-sans:    "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Instrument Serif", Georgia, serif;
 }
 
 /* ─── Theme tokens ───────────────────────────────────────────────────
-   All colors go through CSS custom properties so light/dark mode just
-   overrides :root — no JS, no class toggling.
+   Dark-first, with a warm "paper" light mode chosen by the OS setting.
+   Every color goes through these custom properties — no JS toggle.
    ─────────────────────────────────────────────────────────────────── */
 :root {
+  /* Type */
+  --ff-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ff-sans:    "Inter", system-ui, -apple-system, sans-serif;
+  --ff-mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;
+
   /* Backgrounds */
-  --bg:               #020c1b;
-  --bg-surface:       #0e1512;
-  --bg-section:       #161d1b;   /* apps section */
+  --bg:               #0a0f0e;
+  --bg-surface:       #111816;
+  --bg-raised:        #172120;
+  --bg-section:       #0e1413;
 
   /* Text */
-  --text:             #dde4e0;
-  --text-muted:       #bacac3;
-  --text-dim:         #b9c7e4;
-  --text-heading:     #ffffff;
+  --text:             #dfe6e3;
+  --text-muted:       #9aa8a2;
+  --text-dim:         #74827c;
+  --text-heading:     #f4f7f5;
 
-  /* Accent (teal) */
-  --accent:           #38debb;
-  --accent-hi:        #5ffbd6;
-  --accent-subtle-bg: rgba(56, 222, 187, 0.08);
-  --accent-subtle-bd: rgba(56, 222, 187, 0.25);
+  /* Accent (mint/teal — continuity with the 5toCode mark) */
+  --accent:           #4fe3bd;
+  --accent-hi:        #7ff0d2;
+  --accent-ink:       #03150f;
+  --accent-subtle-bg: rgba(79, 227, 189, 0.08);
+  --accent-subtle-bd: rgba(79, 227, 189, 0.28);
+
+  /* Approval / "waiting on a human" signal */
+  --amber:            #f3b54a;
+  --amber-subtle-bg:  rgba(243, 181, 74, 0.10);
+  --amber-subtle-bd:  rgba(243, 181, 74, 0.32);
 
   /* Borders */
-  --border:           rgba(255, 255, 255, 0.08);
+  --border:           rgba(255, 255, 255, 0.07);
   --border-mid:       rgba(255, 255, 255, 0.12);
-  --border-line:      #3c4a45;
+  --border-line:      #26312e;
 
-  /* Glassmorphism */
-  --glass:            rgba(10, 25, 47, 0.4);
-  --glass-card:       rgba(10, 25, 47, 0.7);
-  --glass-hover-bd:   rgba(95, 251, 214, 0.3);
-  --glass-hover-glow: rgba(100, 255, 218, 0.15);
+  /* Legacy names kept for older pages */
+  --glass:            rgba(17, 24, 22, 0.6);
+  --glass-card:       rgba(17, 24, 22, 0.85);
+  --glass-hover-bd:   rgba(79, 227, 189, 0.35);
+  --glass-hover-glow: rgba(79, 227, 189, 0.10);
 
   /* Nav */
-  --nav-bg:           rgba(10, 25, 47, 0.75);
-  --nav-border:       rgba(255, 255, 255, 0.08);
-  --mobile-nav-bg:    rgba(2, 12, 27, 0.97);
+  --nav-bg:           rgba(10, 15, 14, 0.78);
+  --nav-border:       rgba(255, 255, 255, 0.07);
+  --mobile-nav-bg:    rgba(10, 15, 14, 0.98);
 
-  /* Hero name */
-  --name-color:       #38debb;
-  --name-glow:        rgba(56, 222, 187, 0.35);
+  /* Ambient */
+  --grid-line:        rgba(255, 255, 255, 0.028);
+  --blob-color:       rgba(79, 227, 189, 0.09);
 
-  /* Ambient background */
-  --grid-line:        rgba(255, 255, 255, 0.025);
-  --blob-color:       rgba(56, 222, 187, 0.10);
+  --shadow-card:      0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.6);
 
-  /* Footer always stays dark */
-  --footer-bg:        #020c1b;
+  --footer-bg:        #070b0a;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    /* Backgrounds */
-    --bg:               #f8fafc;
+    --bg:               #f6f5f0;
     --bg-surface:       #ffffff;
-    --bg-section:       #f1f5f9;
+    --bg-raised:        #fbfaf7;
+    --bg-section:       #efede6;
 
-    /* Text */
-    --text:             #1e293b;
-    --text-muted:       #475569;
-    --text-dim:         #64748b;
-    --text-heading:     #0f172a;
+    --text:             #1f2725;
+    --text-muted:       #55615c;
+    --text-dim:         #7a8580;
+    --text-heading:     #0b1311;
 
-    /* Accent — darker teal for contrast on light */
-    --accent:           #0f766e;
-    --accent-hi:        #0d9488;
-    --accent-subtle-bg: rgba(15, 118, 110, 0.08);
-    --accent-subtle-bd: rgba(15, 118, 110, 0.25);
+    --accent:           #0a7a61;
+    --accent-hi:        #07634e;
+    --accent-ink:       #ffffff;
+    --accent-subtle-bg: rgba(10, 122, 97, 0.07);
+    --accent-subtle-bd: rgba(10, 122, 97, 0.26);
 
-    /* Borders */
-    --border:           rgba(0, 0, 0, 0.07);
-    --border-mid:       rgba(0, 0, 0, 0.12);
-    --border-line:      #cbd5e1;
+    --amber:            #9a5b00;
+    --amber-subtle-bg:  rgba(196, 128, 18, 0.10);
+    --amber-subtle-bd:  rgba(196, 128, 18, 0.35);
 
-    /* Glassmorphism — frosted white */
+    --border:           rgba(15, 25, 22, 0.08);
+    --border-mid:       rgba(15, 25, 22, 0.14);
+    --border-line:      #d9d6cc;
+
     --glass:            rgba(255, 255, 255, 0.75);
-    --glass-card:       rgba(255, 255, 255, 0.9);
-    --glass-hover-bd:   rgba(15, 118, 110, 0.45);
-    --glass-hover-glow: rgba(15, 118, 110, 0.10);
+    --glass-card:       rgba(255, 255, 255, 0.92);
+    --glass-hover-bd:   rgba(10, 122, 97, 0.4);
+    --glass-hover-glow: rgba(10, 122, 97, 0.08);
 
-    /* Nav */
-    --nav-bg:           rgba(248, 250, 252, 0.88);
-    --nav-border:       rgba(0, 0, 0, 0.07);
-    --mobile-nav-bg:    rgba(248, 250, 252, 0.98);
+    --nav-bg:           rgba(246, 245, 240, 0.85);
+    --nav-border:       rgba(15, 25, 22, 0.08);
+    --mobile-nav-bg:    rgba(246, 245, 240, 0.98);
 
-    /* Hero name */
-    --name-color:       #0f766e;
-    --name-glow:        rgba(15, 118, 110, 0.2);
+    --grid-line:        rgba(15, 25, 22, 0.035);
+    --blob-color:       rgba(10, 122, 97, 0.07);
 
-    /* Ambient background */
-    --grid-line:        rgba(0, 0, 0, 0.03);
-    --blob-color:       rgba(15, 118, 110, 0.06);
+    --shadow-card:      0 1px 2px rgba(15, 25, 22, 0.04), 0 18px 40px -22px rgba(15, 25, 22, 0.22);
 
-    /* Footer stays dark in both modes */
-    --footer-bg:        #0f172a;
+    --footer-bg:        #0b1311;
   }
 }
 
 /* ─── Global base ────────────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 116px; /* offset fixed nav (100px) + breathing room */
+  scroll-padding-top: 88px; /* fixed nav (72px) + breathing room */
 }
 
 body {
   background-color: var(--bg);
   color: var(--text);
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--ff-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 img {
@@ -126,15 +132,107 @@ img {
 }
 
 strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
-:focus {
-  outline: 3px solid var(--accent);
+:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* ─── Glassmorphism utilities ─────────────────────────────────────── */
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Layout helpers ─────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 2rem; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  font-family: var(--ff-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hi);
+  border-color: var(--accent-hi);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-heading);
+  border: 1px solid var(--border-mid);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent-subtle-bd);
+  color: var(--accent);
+}
+
+.btn .material-symbols-outlined { font-size: 1.1rem; }
+
+/* ─── Legacy utilities (still used by some pages) ────────────────── */
 .glass-panel {
   background: var(--glass);
   backdrop-filter: blur(12px);
@@ -155,7 +253,6 @@ strong {
   box-shadow: 0 0 20px var(--glass-hover-glow);
 }
 
-/* ─── Tech-line left-border accent ───────────────────────────────── */
 .tech-line {
   position: relative;
 }
@@ -166,7 +263,7 @@ strong {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 2px;
+  width: 1px;
   background: var(--accent);
   opacity: 0.45;
 }

@@ -1,6 +1,6 @@
 # 5tocode.dev
 
-Personal site for [Mike Roberts](https://www.5tocode.dev) — Engineering Manager at Google (Cloud Security / Wiz), iOS app builder, writer on AI and cybersecurity.
+Personal site for [Mike Roberts](https://www.5tocode.dev) — builds secure AI agents and agentic workflows; Manager of Customer Engineering at Google (Wiz), focused on securing AI.
 
 **Live site:** [www.5tocode.dev](https://www.5tocode.dev)
 
@@ -14,7 +14,7 @@ Personal site for [Mike Roberts](https://www.5tocode.dev) — Engineering Manage
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) (CSS-first config) |
 | CMS | [TinaCMS](https://tina.io) — Git-backed, for writing content |
 | Deployment | GitHub Actions → GitHub Pages |
-| Fonts | Space Grotesk · JetBrains Mono · Inter |
+| Fonts | Instrument Serif · Inter · JetBrains Mono |
 | Icons | Material Symbols · Font Awesome 6 |
 
 ---
@@ -49,20 +49,21 @@ src/
 
 ## Design System
 
-The site uses a **Cyber-Modern Professional** dark-first design with system-aware light mode — no JavaScript, no toggle. The OS preference switches the theme automatically via `@media (prefers-color-scheme: light)`.
+Dark-first with a warm "paper" light mode, switched by the OS setting via `@media (prefers-color-scheme: light)` — no JavaScript, no toggle.
 
-All colors are CSS custom properties defined in `src/styles/global.css`:
+All colors are CSS custom properties in `src/styles/global.css`:
 
 | Token | Dark | Light |
 |---|---|---|
-| `--bg` | `#020c1b` | `#f8fafc` |
-| `--accent` | `#38debb` (teal) | `#0f766e` (dark teal) |
-| `--text-heading` | `#ffffff` | `#0f172a` |
-| `--text-muted` | `#bacac3` | `#475569` |
+| `--bg` | `#0a0f0e` | `#f6f5f0` |
+| `--accent` | `#4fe3bd` (mint) | `#0a7a61` (deep teal) |
+| `--amber` | `#f3b54a` | `#9a5b00` — used only for "waiting on a human" states |
+| `--text-heading` | `#f4f7f5` | `#0b1311` |
+| `--text-muted` | `#9aa8a2` | `#55615c` |
 
-The footer always stays dark in both modes.
+Type: `--ff-display` (Instrument Serif, headlines), `--ff-sans` (Inter, body/UI), `--ff-mono` (JetBrains Mono, labels and data).
 
-Shared utility classes — `.glass-panel`, `.glass-card`, `.tech-line` — are defined globally and used across pages.
+Shared helpers — `.container`, `.eyebrow`, `.btn--primary`, `.btn--ghost` — are defined globally. The footer stays dark in both modes.
 
 ---
 
@@ -124,7 +125,7 @@ The workflow requires three secrets/variables set in the GitHub repo:
 
 | Route | Description |
 |---|---|
-| `/` | Homepage — hero, apps, writing preview |
+| `/` | Homepage — hero, results, the four assistants, guardrails, about, work-with-me, writing, apps |
 | `/writing/` | Full article index |
 | `/writing/[slug]/` | Individual article |
 | `/TrainIQ/` | TrainIQ app landing page |
