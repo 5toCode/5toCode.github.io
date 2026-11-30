@@ -8,9 +8,6 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const contactHref =
-  'mailto:mike@5tocode.dev?subject=' + encodeURIComponent('AI assistants for my business');
-
 /* ── Results — all figures from the live system ─────────────────── */
 const stats = [
   { value: '1,000+',    label: 'receipts, documents and photos processed' },
@@ -88,25 +85,18 @@ const guardrails = [
   },
 ];
 
-/* ── Small-business offer ────────────────────────────────────────── */
-const fits = [
-  { icon: 'receipt_long',      text: 'Receipts, expenses and bookkeeping prep' },
-  { icon: 'inventory_2',       text: 'Inventory, warranties and asset records' },
-  { icon: 'event_repeat',      text: 'Recurring maintenance and operations tasks' },
-  { icon: 'assignment_return', text: 'Refunds, returns and vendor claims' },
-];
-
-const approach = [
-  { n: '1', title: 'Find the hours',      text: 'Pick the repetitive back-office work that costs you the most time each month.' },
-  { n: '2', title: 'Build it narrow',     text: 'One assistant, one job, scoped to only the access that job needs.' },
-  { n: '3', title: 'Keep a human in the loop', text: 'Approvals on anything that goes out. Every change logged.' },
-  { n: '4', title: 'Measure the return',  text: 'Track the hours and dollars it actually gives back.' },
+/* ── Lessons for anyone building their own ───────────────────────── */
+const lessons = [
+  { n: '1', title: 'Start with the hours',      text: 'Pick the repetitive work that costs you the most time each month. That is where an assistant pays off first.' },
+  { n: '2', title: 'Keep each assistant narrow', text: 'One assistant, one job, and only the access that job needs.' },
+  { n: '3', title: 'Keep a human in the loop',  text: 'Approve anything that goes out, and log every change.' },
+  { n: '4', title: 'Measure what it gives back', text: 'Track the hours and dollars it actually returns, so you know it is worth running.' },
 ];
 ---
 
 <BaseLayout
-  title="Mike Roberts — Secure AI Agents That Do Real Work"
-  description="I build agentic AI workflows that save real hours — with the security guardrails I advise customers on as a Manager of Customer Engineering at Google's Wiz division. Now helping small businesses do the same."
+  title="Mike Roberts — Building Secure AI Agents"
+  description="How I built four AI assistants that save me 10–15 hours a month, and secured them the way I'd advise a customer. Mike Roberts is a Manager of Customer Engineering at Google's Wiz division, focused on securing AI."
 >
   <div class="page-wrap">
     <div class="ambient-bg" aria-hidden="true">
@@ -127,18 +117,18 @@ const approach = [
           </h1>
           <p class="hero__lede">
             By day I lead a customer engineering team securing AI at Google's Wiz division.
-            On my own time I built four AI assistants that run the back office of my home and
-            rental property business — and saved <strong>10–15 hours a month</strong> doing it.
+            On my own time I built four AI assistants to run the back office of my home and a
+            rental property. They save me <strong>10–15 hours a month</strong>.
           </p>
           <p class="hero__lede hero__lede--sub">
-            Now I help small businesses get the same time savings, without the security risks.
+            Here's how they work, how I secured them, and what I've learned along the way.
           </p>
           <div class="hero__actions">
-            <a href="#work-with-me" class="btn btn--primary">
-              Talk about your workflow
+            <a href="#system" class="btn btn--primary">
+              See the system
               <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
             </a>
-            <a href="#system" class="btn btn--ghost">See the system</a>
+            <a href="/writing/" class="btn btn--ghost">Read the writing</a>
           </div>
         </div>
 
@@ -330,46 +320,35 @@ const approach = [
         </div>
       </section>
 
-      <!-- ── Work with me ──────────────────────────────────────────── -->
-      <section class="offer" id="work-with-me">
+      <!-- ── Lessons ───────────────────────────────────────────────── -->
+      <section class="lessons" id="lessons">
         <div class="container">
-          <div class="offer__card">
-            <div class="offer__intro">
-              <p class="eyebrow">For small businesses</p>
-              <h2 class="section__title offer__title">Get the hours back. <em>Skip the risk.</em></h2>
-              <p class="offer__lede">
-                If your team loses hours every month to receipts, records, follow-ups and claims,
-                an AI assistant can take that work off your plate. I'll help you build one that's
-                useful from day one and doesn't open a new security hole.
+          <div class="lessons__card">
+            <div class="lessons__intro">
+              <p class="eyebrow">Lessons</p>
+              <h2 class="section__title">If you're building your own, <em>start here.</em></h2>
+              <p class="lessons__lede">
+                You don't need a big platform to get real value from AI agents. You need a
+                clear job, tight limits and a way to check the work. These four habits made
+                the difference for me.
               </p>
-
-              <h3 class="offer__sub">Good first candidates</h3>
-              <ul class="fits">
-                {fits.map(f => (
-                  <li>
-                    <span class="material-symbols-outlined" aria-hidden="true">{f.icon}</span>
-                    {f.text}
-                  </li>
-                ))}
-              </ul>
-
-              <div class="offer__actions">
-                <a href={contactHref} class="btn btn--primary">
-                  Start a conversation
-                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+              <div class="lessons__actions">
+                <a href="/writing/" class="btn btn--primary">
+                  Read the write-ups
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
                 <a href="https://www.linkedin.com/in/mrobertsjr/" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
-                  Connect on LinkedIn
+                  Follow on LinkedIn
                 </a>
               </div>
             </div>
 
-            <ol class="approach" aria-label="How I work">
-              {approach.map(s => (
+            <ol class="approach" aria-label="Lessons for building your own AI assistants">
+              {lessons.map(s => (
                 <li class="approach__step">
                   <span class="approach__n">{s.n}</span>
                   <div>
-                    <h4 class="approach__title">{s.title}</h4>
+                    <h3 class="approach__title">{s.title}</h3>
                     <p class="approach__text">{s.text}</p>
                   </div>
                 </li>
@@ -1298,16 +1277,16 @@ const approach = [
     align-self: center;
   }
 
-  /* ── Offer ────────────────────────────────────────────────────── */
-  .offer {
+  /* ── Lessons ────────────────────────────────────────────────────── */
+  .lessons {
     padding-top: 5rem;
   }
 
   @media (min-width: 768px) {
-    .offer { padding-top: 7.5rem; }
+    .lessons { padding-top: 7.5rem; }
   }
 
-  .offer__card {
+  .lessons__card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -1321,71 +1300,32 @@ const approach = [
   }
 
   @media (min-width: 768px) {
-    .offer__card { padding: 3.25rem; }
+    .lessons__card { padding: 3.25rem; }
   }
 
   @media (min-width: 1000px) {
-    .offer__card {
+    .lessons__card {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 4rem;
     }
   }
 
-  .offer__intro {
+  .lessons__intro {
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
   }
 
-  .offer__lede {
+  .lessons__lede {
     margin: 0;
     font-size: 1.0625rem;
     line-height: 1.7;
     color: var(--text-muted);
   }
 
-  .offer__sub {
-    margin: 0.75rem 0 0;
-    font-family: var(--ff-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
 
-  .fits {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.55rem;
-  }
 
-  @media (min-width: 600px) {
-    .fits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  .fits li {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 0.85rem;
-    border-radius: 10px;
-    background: var(--bg-raised);
-    border: 1px solid var(--border);
-    font-size: 0.9rem;
-    color: var(--text);
-    line-height: 1.35;
-  }
-
-  .fits .material-symbols-outlined {
-    font-size: 1.15rem;
-    color: var(--accent);
-  }
-
-  .offer__actions {
+  .lessons__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;

@@ -3,7 +3,7 @@ const navLinks = [
   { href: '/#system',     label: 'The System' },
   { href: '/#guardrails', label: 'Guardrails' },
   { href: '/#about',      label: 'About' },
-  { href: '/writing/',    label: 'Writing' },
+  { href: '/#lessons',    label: 'Lessons' },
 ];
 ---
 
@@ -23,7 +23,7 @@ const navLinks = [
       {navLinks.map(({ href, label }) => (
         <a href={href} class="nav-link">{label}</a>
       ))}
-      <a href="/#work-with-me" class="btn btn--primary nav-cta">Work with me</a>
+      <a href="/writing/" class="btn btn--primary nav-cta">Writing</a>
     </nav>
 
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
@@ -36,7 +36,7 @@ const navLinks = [
       {navLinks.map(({ href, label }) => (
         <a href={href} class="mobile-nav__link">{label}</a>
       ))}
-      <a href="/#work-with-me" class="mobile-nav__link mobile-nav__link--cta">Work with me →</a>
+      <a href="/writing/" class="mobile-nav__link mobile-nav__link--cta">Writing →</a>
     </nav>
   </div>
 </header>

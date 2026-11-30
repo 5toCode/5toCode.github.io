@@ -1,6 +1,6 @@
 # 5tocode.dev
 
-Personal site for [Mike Roberts](https://www.5tocode.dev) — builds secure AI agents and agentic workflows; Manager of Customer Engineering at Google (Wiz), focused on securing AI.
+Personal site for [Mike Roberts](https://www.5tocode.dev) — builds and writes about secure AI agents and agentic workflows; Manager of Customer Engineering at Google (Wiz), focused on securing AI.
 
 **Live site:** [www.5tocode.dev](https://www.5tocode.dev)
 
@@ -125,7 +125,7 @@ The workflow requires three secrets/variables set in the GitHub repo:
 
 | Route | Description |
 |---|---|
-| `/` | Homepage — hero, results, the four assistants, guardrails, about, work-with-me, writing, apps |
+| `/` | Homepage — hero, results, the four assistants, guardrails, about, lessons, writing, apps |
 | `/writing/` | Full article index |
 | `/writing/[slug]/` | Individual article |
 | `/TrainIQ/` | TrainIQ app landing page |
