@@ -1,66 +1,60 @@
 # TrainIQ Privacy Policy
 
-Last updated: April 7, 2026
+**Last updated:** May 26, 2026
+
+This policy describes how **TrainIQ** ("the app") handles information when you use it on your iPhone.
 
 ## Summary
 
-- We do not collect personal data such as name, email, precise location, contacts, photos, or health data.
-- Timer presets, session settings, and related information you configure in the app are stored only on your device.
-- The app does not send your data to our servers. There is no app-operated cloud storage for your data in this version.
-- The app does not sell, rent, or share your data with third parties.
+- Information you enter in the app is stored **only on your device**.
+- We **do not** send your data to our servers. **There is no cloud storage** for your data in this version of the app.
+- We **do not** sell, rent, or share your data with third parties.
 
-## What Data We Collect
+## Information the app uses
 
-The app may store this app data locally on your device:
+The app may store **locally** on your device:
 
 - Timer and workout mode selections (for example AMRAP, EMOM, Tabata, and custom intervals)
 - Countdown lengths, audible and voice cue preferences, and other settings you adjust
-- Preset and configuration data you save for your sessions
+- Any preset or configuration data you save for your sessions
 
-This information is used only to provide core app functionality (run timers and apply your preferences).
+This information is used **only** to run timers and apply your preferences inside the app.
 
-## Third-Party Services Or SDKs
+## Where your data lives
 
-The app does not include third-party analytics, advertising, or data collection SDKs in the current release.
+All such data is kept in **on-device storage** (using Apple's standard app data mechanisms on your iPhone). It stays on your device unless you **back up** your device through Apple's systems (for example iCloud Backup or encrypted computer backup), which is under **your** Apple ID and device settings - not a separate cloud service operated by the app.
 
-The app may rely on Apple-provided iOS system frameworks for core operation (for example, local storage, audio playback, and haptics). We do not use these frameworks to send your app data to our own servers.
+Uninstalling the app may **delete** app data from the device according to iOS behavior; rely on your own backups if you need to keep records.
 
-If third-party SDKs are added in a future version and they collect data, this policy and App Store privacy disclosures will be updated before release.
+## Data sharing
 
-## Where Your Data Lives
+We **do not**:
 
-All such data is stored on-device using Apple's standard app storage mechanisms. It stays on your device unless you back up your device through Apple systems (for example iCloud Backup or encrypted computer backup), which is controlled by your Apple ID and device settings.
-
-Uninstalling the app may remove app data from the device according to iOS behavior. Use your own backups if you need to retain records.
-
-## Data Sharing
-
-We do not share the data described above with third parties.
-
-Specifically, the app does not:
-
-- Upload your timer or workout configuration to app servers
+- Upload your data to our servers
 - Use your data for advertising
 - Sell or license your data to others
 
-## Audio And Voice Features
+## Third-party services and SDKs
 
-The app plays local audio cues and optional voice prompts for timer functionality. These features do not require account creation and do not upload your personal data.
+The app does not include third-party analytics, advertising, or data collection SDKs in the current release.
 
-## Children's Privacy
+The app may rely on Apple-provided iOS system frameworks for core operation (for example, local storage, audio playback, and haptics). We do not use these frameworks to send your data to our own servers.
 
-The app is not directed to children under 13. We do not knowingly collect personal information from children.
+If third-party SDKs are added in a future version and they collect data, this policy and App Store privacy disclosures will be updated before release.
 
-## Changes To This Policy
+## Children's privacy
 
-This policy may be updated from time to time. The "Last updated" date above reflects the current version.
+The app is not directed at children under 13. We do not knowingly collect personal information from children.
+
+## Changes to this policy
+
+We may update this policy from time to time. The "Last updated" date at the top will change when we do. Continued use of the app after an update means you accept the revised policy.
 
 ## Contact
 
-If you have questions or requests about privacy, contact:
-
-mike70@gmail.com
+If you have questions about this privacy policy, contact:
+**mike70@gmail.com**
 
 ---
 
-This document is provided for transparency and App Store support. It is not legal advice. For regulated or commercial use, consider review by a qualified attorney.
+*This document is provided to support App Store listing and user transparency. It is not legal advice. For regulated or commercial use, consider having a qualified attorney review your privacy policy.*

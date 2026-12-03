@@ -1,22 +1,22 @@
 # StrengthIQ Privacy Policy
 
-**Last updated:** April 6, 2026  
+**Last updated:** May 26, 2026
 
 This policy describes how **StrengthIQ** ("the app") handles information when you use it on your iPhone.
 
 ## Summary
 
-- Workout and exercise data you enter in the app is stored **only on your device**.
-- We **do not** send your data to our servers. **There is no cloud storage** for your workout data in this version of the app.
-- We **do not** sell, rent, or share your workout data with third parties.
+- Information you enter in the app is stored **only on your device**.
+- We **do not** send your data to our servers. **There is no cloud storage** for your data in this version of the app.
+- We **do not** sell, rent, or share your data with third parties.
 
 ## Information the app uses
 
 The app may store **locally** on your device:
 
-- Exercise names and settings you interact with in the app  
-- Logged sets (for example: weight, reps, dates, and related fields you choose to enter)  
-- Estimated or manual one-rep max values you save in the app  
+- Exercise names and settings you interact with in the app
+- Logged sets (for example: weight, reps, dates, and related fields you choose to enter)
+- Estimated or manual one-rep max values you save in the app
 
 This information is used **only** to show you your history and calculations inside the app.
 
@@ -30,25 +30,17 @@ Uninstalling the app may **delete** app data from the device according to iOS be
 
 We **do not**:
 
-- Upload your workout logs to our servers  
-- Use your workout data for advertising  
-- Sell or license your workout data to others  
-
-We do not integrate third-party analytics or advertising SDKs in the app **as described in this policy** for the current release. If that ever changes, we will update this policy before collecting new types of data.
+- Upload your data to our servers
+- Use your data for advertising
+- Sell or license your data to others
 
 ## Third-party services and SDKs
 
-For the current release, StrengthIQ does **not** use third-party analytics, advertising, or data-broker SDKs that collect your workout data.
+The app does not include third-party analytics, advertising, or data collection SDKs in the current release.
 
-If Apple platform services are involved in device backup/restore (for example iCloud Backup), that processing is handled by Apple under your Apple account and settings. StrengthIQ does not run a separate third-party cloud for your workout logs.
+The app may rely on Apple-provided iOS system frameworks for core operation (for example, local storage, audio playback, and haptics). We do not use these frameworks to send your data to our own servers.
 
-## Access, correction, and deletion requests
-
-Because workout data is stored locally on your device, you can directly edit or remove entries in the app.
-
-If you want all local app data removed, you can uninstall StrengthIQ from your device (subject to normal iOS behavior) and restore only from backups you choose to keep.
-
-If you have a privacy request (including correction or deletion questions), contact us and include "StrengthIQ Privacy Request" in your message.
+If third-party SDKs are added in a future version and they collect data, this policy and App Store privacy disclosures will be updated before release.
 
 ## Children's privacy
 
@@ -60,7 +52,7 @@ We may update this policy from time to time. The "Last updated" date at the top 
 
 ## Contact
 
-If you have questions about this privacy policy, contact:  
+If you have questions about this privacy policy, contact:
 **mike70@gmail.com**
 
 ---

@@ -1,0 +1,37 @@
+---
+// GitHub Pages serves this for any path it can't find. Paths are case-sensitive there, and
+// App Store listings link to older spellings (/TrainIQ/PRIVACY, /StrengthIQ/SUPPORT,
+// /StrengthIQ/index.html), so known app pages are forwarded whatever their case or suffix.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="Page not found">
+  <script is:inline slot="head">
+    (function () {
+      var pages = {
+        '/trainiq': '/trainiq/',
+        '/trainiq/privacy': '/trainiq/privacy/',
+        '/trainiq/support': '/trainiq/support/',
+        '/strengthiq': '/strengthiq/',
+        '/strengthiq/privacy': '/strengthiq/privacy/',
+        '/strengthiq/support': '/strengthiq/support/',
+      };
+      var path = location.pathname.toLowerCase()
+        .replace(/\/index\.html$/, '')
+        .replace(/\.(md|html)$/, '')
+        .replace(/\/+$/, '');
+      var target = pages[path];
+      if (target && target !== location.pathname) {
+        location.replace(target + location.hash);
+      }
+    })();
+  </script>
+  <SiteHeader />
+  <main style="max-width: 720px; margin: 0 auto; padding: 6rem 1.5rem;">
+    <h1 style="font-family: 'Instrument Serif', serif; font-size: 3rem; margin: 0 0 1rem;">Page not found</h1>
+    <p>That page doesn't exist. Try the <a href="/">home page</a>, <a href="/trainiq/">TrainIQ</a> or <a href="/strengthiq/">StrengthIQ</a>.</p>
+  </main>
+  <SiteFooter />
+</BaseLayout>
