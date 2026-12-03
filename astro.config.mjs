@@ -16,6 +16,12 @@ export default defineConfig({
       'StrengthIQ/SUPPORT.html': '/strengthiq/support/',
       'StrengthIQ/PRIVACY.html': '/strengthiq/privacy/',
     }),
+    // TrainIQ's App Store listing (1.6.0 and earlier) links to these.
+    legacyRedirects({
+      'TrainIQ/index.html': '/trainiq/',
+      'TrainIQ/SUPPORT.html': '/trainiq/support/',
+      'TrainIQ/PRIVACY.html': '/trainiq/privacy/',
+    }),
   ],
   vite: {
     plugins: [tailwindcss()]
