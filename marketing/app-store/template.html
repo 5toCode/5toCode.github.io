@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>App Store screenshot template</title>
+<style>
+  @font-face {
+    font-family: "Space Grotesk";
+    font-weight: 700;
+    src: url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2");
+  }
+  /* Space Grotesk's "1" has a long flag, so "1RM" reads like "IRM" at headline
+     size. This face swaps in Inter's "1" for headlines only. */
+  @font-face {
+    font-family: "Headline One";
+    font-weight: 700;
+    src: url("node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0031;
+  }
+  @font-face {
+    font-family: "Inter";
+    font-weight: 500;
+    src: url("node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2") format("woff2");
+  }
+
+  :root {
+    --charcoal: #131211;
+    --cream: #efe8dd;
+    --red: #da4130;
+    /* Canvas: iPhone 6.9" App Store size */
+    --w: 1320px;
+    --h: 2868px;
+    /* Phone: outer frame width, bezel, and gap to the bottom edge */
+    --phone-w: 980px;
+    --bezel: 22px;
+    --phone-bottom: 96px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: var(--w);
+    height: var(--h);
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+
+  .canvas {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+
+  /* The one allowed gradient: a faint red glow from the top edge. */
+  .glow {
+    position: absolute;
+    left: 50%;
+    top: -900px;
+    width: 2000px;
+    height: 1700px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(218, 65, 48, 0.16), rgba(218, 65, 48, 0) 100%);
+    pointer-events: none;
+  }
+
+  .copy {
+    position: absolute;
+    left: 100px;
+    right: 100px;
+    top: 0;
+    /* Text sits centred in the space above the phone. */
+    height: var(--copy-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  h1 {
+    font-family: "Headline One", "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 128px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+
+  p.sub {
+    margin-top: 40px;
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 46px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    opacity: 0.66;
+    white-space: nowrap;
+  }
+
+  .phone {
+    position: absolute;
+    left: 50%;
+    bottom: var(--phone-bottom);
+    width: var(--phone-w);
+    transform: translateX(-50%);
+    padding: var(--bezel);
+    border-radius: 132px;
+    background: #0a0908;
+    /* Hairline cream edge so the frame reads against the charcoal. */
+    box-shadow:
+      0 0 0 3px rgba(239, 232, 221, 0.16),
+      0 40px 120px rgba(0, 0, 0, 0.55);
+  }
+  .screen {
+    display: block;
+    width: 100%;
+    border-radius: 110px;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="glow"></div>
+    <div class="copy" id="copy">
+      <h1 id="headline"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="phone" id="phone">
+      <div class="screen"><img id="shot" alt="" /></div>
+    </div>
+  </div>
+
+<script>
+  // Called by render.mjs. headline uses *word* to mark the one red word.
+  window.renderSlide = async function ({ headline, sub, image }) {
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    document.getElementById("headline").innerHTML = esc(headline).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    const subEl = document.getElementById("sub");
+    subEl.textContent = sub || "";
+    subEl.style.display = sub ? "" : "none";
+
+    const img = document.getElementById("shot");
+    img.src = image;
+    await img.decode();
+    await document.fonts.ready;
+
+    // Give the copy block all the space above the phone.
+    const phone = document.getElementById("phone").getBoundingClientRect();
+    document.getElementById("copy").style.setProperty("--copy-h", phone.top + "px");
+
+    // Report overflow so the render script can fail loudly instead of clipping.
+    const copy = document.getElementById("copy");
+    const h1 = document.getElementById("headline");
+    const lines = Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight));
+    return {
+      copyOverflow: copy.scrollHeight > copy.clientHeight + 1,
+      subOverflow: subEl.scrollWidth > copy.clientWidth + 1,
+      headlineLines: lines,
+      phoneTop: Math.round(phone.top),
+      fonts: [...document.fonts].map((f) => f.family + " " + f.weight + " " + f.status),
+    };
+  };
+</script>
+</body>
+</html>

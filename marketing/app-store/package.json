@@ -1,0 +1,14 @@
+{
+  "name": "app-store-screenshots",
+  "private": true,
+  "description": "Renders captioned App Store screenshots for TrainIQ and StrengthIQ. Separate from the site's package.json.",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "playwright": "^1.50.0"
+  }
+}
