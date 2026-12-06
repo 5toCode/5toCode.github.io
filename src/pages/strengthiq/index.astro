@@ -8,7 +8,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StrengthIQ | Native iOS Strength Log</title>
-  <meta name="description" content="StrengthIQ is a native iOS strength-training log with eight fixed exercises, NSCA-informed 1RM tools, pull-up tracking, and private on-device data storage.">
+  <meta name="description" content="StrengthIQ is a free barbell log for iPhone: seven lifts, smart NSCA weight suggestions, an estimated 1RM that rises as you get stronger, and training data that stays on your iPhone.">
   <meta name="theme-color" content="#131211">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -381,9 +381,9 @@
     <div class="container">
       <h1 class="logo">Strength<span class="iq">IQ</span></h1>
       <p class="tagline">
-        A focused, private strength-training log for iPhone. Track your core lifts,
-        monitor progress over time, and use NSCA-informed tools to guide your loading without
-        sending your workout data to the cloud.
+        A fast, focused barbell log for iPhone. Log a set in seconds, get the right weight
+        for every set, and watch your estimated 1RM climb. No account, no ads, and your
+        training data stays on your iPhone.
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="https://apps.apple.com/us/app/strengthiq-barbell-1rm-log/id6761685478" target="_blank" rel="noopener noreferrer">Free on the App Store &#8599;</a>
@@ -395,19 +395,19 @@
       <div class="facts" aria-label="StrengthIQ key facts">
         <article class="fact">
           <h3>Platform</h3>
-          <p>iPhone app (iOS 17+), portrait orientation.</p>
+          <p>Free iPhone app for iOS 17 or later.</p>
         </article>
         <article class="fact">
-          <h3>Storage</h3>
-          <p>SwiftData local persistence. No accounts and no cloud sync in v1.</p>
+          <h3>Privacy</h3>
+          <p>No account, no sign-up, no ads. Your data stays on your iPhone.</p>
         </article>
         <article class="fact">
-          <h3>Exercises</h3>
-          <p>8 fixed seeded movements with dedicated tracking behavior.</p>
+          <h3>Lifts</h3>
+          <p>Seven lifts, with variations and five set styles.</p>
         </article>
         <article class="fact">
-          <h3>Companion design</h3>
-          <p>Built to complement the TrainIQ app's design language and flow.</p>
+          <h3>Companion app</h3>
+          <p>Pairs with <a href="/trainiq/">TrainIQ</a>, the interval timer, and shares its design.</p>
         </article>
       </div>
     </div>
@@ -441,62 +441,60 @@
 
     <section id="features">
       <h2>Everything StrengthIQ Includes</h2>
-      <p class="lead">Eight lifts, each with the tracking it needs, plus the tools to load every set well.</p>
+      <p class="lead">Seven lifts, the right weight for every set, and a 1RM that keeps up with you.</p>
       <div class="grid">
         <article class="card">
-          <h3>Exercise System</h3>
+          <h3>Built for Real Programs</h3>
           <ul class="list">
-            <li>Eight fixed exercises: deadlift, bench, squat, row, hip thrust, pull-up, clean, overhead press.</li>
-            <li>Distinct accent color per exercise for fast visual recognition.</li>
-            <li>Automatic migration of legacy labels from older app builds where applicable.</li>
+            <li>Seven lifts: squat, bench press, deadlift, overhead press, row, hip thrust and clean.</li>
+            <li>Deadlift variations: sumo and trap bar.</li>
+            <li>Row variations: Pendlay, barbell, dumbbell, kettlebell and bird dog.</li>
+            <li>Clean variations: power, hang, dumbbell and kettlebell.</li>
+            <li>Overhead press variations: strict, push press, dumbbell and kettlebell.</li>
           </ul>
-          <div class="pill-row" aria-label="Exercise list">
-            <span class="pill">Deadlift</span>
-            <span class="pill">Bench</span>
+          <div class="pill-row" aria-label="Lifts">
             <span class="pill">Squat</span>
+            <span class="pill">Bench Press</span>
+            <span class="pill">Deadlift</span>
+            <span class="pill">Overhead Press</span>
             <span class="pill">Row</span>
             <span class="pill">Hip Thrust</span>
-            <span class="pill">Pull-up</span>
             <span class="pill">Clean</span>
-            <span class="pill">Overhead Press</span>
           </div>
         </article>
         <article class="card">
-          <h3>Barbell Logging</h3>
+          <h3>The Right Weight, Every Set</h3>
           <ul class="list">
-            <li>Track weight (lb), reps, and optional percent of 1RM.</li>
-            <li>Remembered lift-type menus by exercise for cleaner repeated logging.</li>
-            <li>Optional set-style controls where relevant by movement.</li>
-            <li>NSCA-style suggested load from % of 1RM with 5 lb rounding and manual override.</li>
-            <li>Estimated 1RM from logged sets based on NSCA chart logic, rounded to nearest 5 lb.</li>
-            <li>Session 1RM is created from the first set and can rise if later sets imply a higher e1RM.</li>
+            <li>Enter a percentage of your 1RM and get the working weight, rounded to 5 lb.</li>
+            <li>Or leave it blank: StrengthIQ suggests a weight for the reps you plan, leaving about two reps in the tank.</li>
+            <li>Tap a suggestion to use it, or fine-tune with the + and &minus; buttons.</li>
+            <li>Log each set as regular, eccentric, drop set, pause or cluster.</li>
           </ul>
-        </article>
-        <article class="card">
-          <h3>Pull-up Tracking</h3>
-          <ul class="list">
-            <li>No 1RM or NSCA percentage UI to keep pull-up workflows focused.</li>
-            <li>Log reps over time with timestamped history rows.</li>
-            <li>Capture variant and eccentric emphasis per set.</li>
-            <li>Track added weight for weighted pull-up sessions.</li>
-          </ul>
-          <div class="pill-row" aria-label="Pull-up variants">
-            <span class="pill">Standard/Strict</span>
-            <span class="pill">Chin-up</span>
-            <span class="pill">Wide</span>
-            <span class="pill">Close</span>
-            <span class="pill">Commando</span>
-            <span class="pill">Weighted</span>
-            <span class="pill">Chest-to-bar</span>
+          <div class="pill-row" aria-label="Set styles">
+            <span class="pill">Regular</span>
+            <span class="pill">Eccentric</span>
+            <span class="pill">Drop Set</span>
+            <span class="pill">Pause</span>
+            <span class="pill">Cluster</span>
           </div>
         </article>
         <article class="card">
-          <h3>Settings and Progression</h3>
+          <h3>A 1RM That Keeps Up With You</h3>
           <ul class="list">
-            <li>Manual 1RM overrides for 1RM-tracked lifts (pull-up excluded).</li>
-            <li>Saved 1RM values are normalized to nearest 5 lb for consistency.</li>
-            <li>Integrated NSCA reference table from Settings.</li>
-            <li>History views for each exercise to review progression chronologically.</li>
+            <li>Your first logged set establishes an estimated 1RM from the NSCA training-load chart.</li>
+            <li>When a later set shows you've gotten stronger, StrengthIQ suggests the higher number. One tap accepts it.</li>
+            <li>It only ever suggests raising your max. Lowering it, for an injury or a layoff, is your call.</li>
+            <li>Prefer your own number? Set your 1RM by hand at any time.</li>
+            <li>A built-in 1RM estimator and the NSCA reference table.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>See Your Progress</h3>
+          <ul class="list">
+            <li>The home screen shows your week at a glance: which days you trained, and how many sets and lifts.</li>
+            <li>History groups your sets by session and charts your estimated 1RM over time.</li>
+            <li>Edit or delete any set.</li>
+            <li>Weights are in pounds.</li>
           </ul>
         </article>
       </div>
@@ -504,32 +502,31 @@
 
     <section id="flow">
       <h2>Simple Flow, Fast Logging</h2>
-      <p class="lead">Four screens cover everything, so logging a set takes seconds.</p>
+      <p class="lead">Pick a lift, log your set, and let the app work out what belongs on the bar next.</p>
       <ol class="steps">
-        <li><strong>Home:</strong> pick an exercise from capsule buttons, then jump into logging.</li>
-        <li><strong>Log Set:</strong> enter reps, load, and movement-specific fields with remembered options.</li>
-        <li><strong>History:</strong> open per-exercise chronological logs anytime from the navigation bar.</li>
-        <li><strong>Settings:</strong> manage manual 1RM values and open NSCA references.</li>
+        <li><strong>Home:</strong> see your week and every lift with its current one-rep max and when you last trained it.</li>
+        <li><strong>Log Set:</strong> enter reps and weight, or a percentage of your 1RM, and take the suggested weight with one tap.</li>
+        <li><strong>History:</strong> review your sets by session and the chart of your estimated 1RM.</li>
+        <li><strong>1RM:</strong> check every lift's current max, and set your own whenever you want.</li>
       </ol>
       <p class="note">
-        The UI structure mirrors TrainIQ navigation and styling patterns for consistent training-app ergonomics.
+        StrengthIQ shares TrainIQ's design, so the two apps feel like one toolkit.
       </p>
     </section>
 
     <section id="privacy">
       <h2>Private by Design</h2>
       <p class="lead">
-        StrengthIQ is built for straightforward personal tracking: local storage, transparent data handling,
-        and no account setup required.
+        No account, no sign-up, no ads. Your training data stays on your iPhone.
       </p>
       <div class="grid">
         <article class="card">
           <h3>Your Data Stays on Your iPhone</h3>
           <ul class="list">
             <li>Workout data is stored only on your iPhone.</li>
-            <li>No app-operated cloud storage in the current release.</li>
+            <li>No account and no StrengthIQ servers, so there is nothing to upload to.</li>
             <li>No selling, renting, licensing, or advertising use of your workout logs.</li>
-            <li>No third-party analytics or ad SDK integration in this release.</li>
+            <li>No ads and no third-party analytics.</li>
             <li>Data can be retained via your own Apple backup settings, not through app servers.</li>
           </ul>
         </article>
@@ -538,7 +535,7 @@
           <ul class="list">
             <li>Native SwiftUI interface for iPhone.</li>
             <li>SwiftData persistence for on-device reliability.</li>
-            <li>Designed for Xcode 15+ development workflow and iOS 17 deployment target.</li>
+            <li>Requires iOS 17 or later.</li>
             <li>App identity: StrengthIQ (<code>com.strengthiq.StrengthIQ</code>).</li>
           </ul>
           <p>
@@ -552,7 +549,7 @@
   <footer class="footer">
     <div class="container">
       <strong>StrengthIQ</strong><br>
-      A native iOS strength-training log.
+      A barbell and 1RM log for iPhone.
       <div class="footer-links">
         <a href="https://apps.apple.com/us/app/strengthiq-barbell-1rm-log/id6761685478" target="_blank" rel="noopener noreferrer">App Store</a>
         <a href="/strengthiq/support/">Support</a>
