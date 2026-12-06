@@ -9,6 +9,14 @@
     font-weight: 700;
     src: url("node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2") format("woff2");
   }
+  /* Space Grotesk's "1" has a long flag, so "1RM" reads like "IRM" at headline
+     size. This face swaps in Inter's "1" for headlines only. */
+  @font-face {
+    font-family: "Headline One";
+    font-weight: 700;
+    src: url("node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0031;
+  }
   @font-face {
     font-family: "Inter";
     font-weight: 500;
@@ -73,7 +81,7 @@
   }
 
   h1 {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Headline One", "Space Grotesk", sans-serif;
     font-weight: 700;
     font-size: 128px;
     line-height: 1.04;
