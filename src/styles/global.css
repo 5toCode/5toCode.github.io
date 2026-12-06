@@ -3,110 +3,68 @@
 @theme {
   --font-sans:    "Inter", system-ui, sans-serif;
   --font-mono:    "JetBrains Mono", ui-monospace, monospace;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
 }
 
 /* ─── Theme tokens ───────────────────────────────────────────────────
-   Dark-first, with a warm "paper" light mode chosen by the OS setting.
-   Every color goes through these custom properties — no JS toggle.
+   Shared with the TrainIQ and StrengthIQ apps: warm charcoal, cream
+   text, one signal red, steel for secondary states. Dark only, like
+   the apps.
    ─────────────────────────────────────────────────────────────────── */
 :root {
+  color-scheme: dark;
+
   /* Type */
-  --ff-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --ff-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --ff-sans:    "Inter", system-ui, -apple-system, sans-serif;
   --ff-mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;
 
-  /* Backgrounds */
-  --bg:               #0a0f0e;
-  --bg-surface:       #111816;
-  --bg-raised:        #172120;
-  --bg-section:       #0e1413;
+  /* Backgrounds (app: bg / card / raised) */
+  --bg:               #131211;
+  --bg-surface:       #1f1e1c;
+  --bg-raised:        #2a2826;
+  --bg-section:       #181716;
 
-  /* Text */
-  --text:             #dfe6e3;
-  --text-muted:       #9aa8a2;
-  --text-dim:         #74827c;
-  --text-heading:     #f4f7f5;
+  /* Text (app: cream) */
+  --text:             #efe8dd;
+  --text-muted:       rgba(239, 232, 221, 0.66);
+  --text-dim:         rgba(239, 232, 221, 0.46);
+  --text-heading:     #f6f0e6;
 
-  /* Accent (mint/teal — continuity with the 5toCode mark) */
-  --accent:           #4fe3bd;
-  --accent-hi:        #7ff0d2;
-  --accent-ink:       #03150f;
-  --accent-subtle-bg: rgba(79, 227, 189, 0.08);
-  --accent-subtle-bd: rgba(79, 227, 189, 0.28);
+  /* Accent — the apps' red */
+  --accent:           #da4130;
+  --accent-hi:        #e85846;
+  --accent-ink:       #fff6ec;
+  --accent-text:      #f0705f;   /* red that reads well as small text */
+  --accent-subtle-bg: rgba(218, 65, 48, 0.10);
+  --accent-subtle-bd: rgba(218, 65, 48, 0.38);
 
-  /* Approval / "waiting on a human" signal */
-  --amber:            #f3b54a;
-  --amber-subtle-bg:  rgba(243, 181, 74, 0.10);
-  --amber-subtle-bd:  rgba(243, 181, 74, 0.32);
+  /* Steel — the apps' "rest" color, used for secondary/complete states */
+  --steel:            #a9aeb5;
 
   /* Borders */
-  --border:           rgba(255, 255, 255, 0.07);
-  --border-mid:       rgba(255, 255, 255, 0.12);
-  --border-line:      #26312e;
+  --border:           rgba(239, 232, 221, 0.08);
+  --border-mid:       rgba(239, 232, 221, 0.13);
+  --border-line:      rgba(239, 232, 221, 0.12);
 
   /* Legacy names kept for older pages */
-  --glass:            rgba(17, 24, 22, 0.6);
-  --glass-card:       rgba(17, 24, 22, 0.85);
-  --glass-hover-bd:   rgba(79, 227, 189, 0.35);
-  --glass-hover-glow: rgba(79, 227, 189, 0.10);
+  --glass:            rgba(31, 30, 28, 0.6);
+  --glass-card:       rgba(31, 30, 28, 0.9);
+  --glass-hover-bd:   rgba(218, 65, 48, 0.4);
+  --glass-hover-glow: rgba(218, 65, 48, 0.10);
 
   /* Nav */
-  --nav-bg:           rgba(10, 15, 14, 0.78);
+  --nav-bg:           rgba(19, 18, 17, 0.88);
   --nav-border:       rgba(255, 255, 255, 0.07);
-  --mobile-nav-bg:    rgba(10, 15, 14, 0.98);
+  --mobile-nav-bg:    rgba(19, 18, 17, 0.98);
 
   /* Ambient */
-  --grid-line:        rgba(255, 255, 255, 0.028);
-  --blob-color:       rgba(79, 227, 189, 0.09);
+  --blob-color:       rgba(218, 65, 48, 0.07);
 
-  --shadow-card:      0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  --radius-card:      18px;
+  --shadow-card:      0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 24px 50px -24px rgba(0, 0, 0, 0.7);
 
-  --footer-bg:        #070b0a;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg:               #f6f5f0;
-    --bg-surface:       #ffffff;
-    --bg-raised:        #fbfaf7;
-    --bg-section:       #efede6;
-
-    --text:             #1f2725;
-    --text-muted:       #55615c;
-    --text-dim:         #7a8580;
-    --text-heading:     #0b1311;
-
-    --accent:           #0a7a61;
-    --accent-hi:        #07634e;
-    --accent-ink:       #ffffff;
-    --accent-subtle-bg: rgba(10, 122, 97, 0.07);
-    --accent-subtle-bd: rgba(10, 122, 97, 0.26);
-
-    --amber:            #9a5b00;
-    --amber-subtle-bg:  rgba(196, 128, 18, 0.10);
-    --amber-subtle-bd:  rgba(196, 128, 18, 0.35);
-
-    --border:           rgba(15, 25, 22, 0.08);
-    --border-mid:       rgba(15, 25, 22, 0.14);
-    --border-line:      #d9d6cc;
-
-    --glass:            rgba(255, 255, 255, 0.75);
-    --glass-card:       rgba(255, 255, 255, 0.92);
-    --glass-hover-bd:   rgba(10, 122, 97, 0.4);
-    --glass-hover-glow: rgba(10, 122, 97, 0.08);
-
-    --nav-bg:           rgba(246, 245, 240, 0.85);
-    --nav-border:       rgba(15, 25, 22, 0.08);
-    --mobile-nav-bg:    rgba(246, 245, 240, 0.98);
-
-    --grid-line:        rgba(15, 25, 22, 0.035);
-    --blob-color:       rgba(10, 122, 97, 0.07);
-
-    --shadow-card:      0 1px 2px rgba(15, 25, 22, 0.04), 0 18px 40px -22px rgba(15, 25, 22, 0.22);
-
-    --footer-bg:        #0b1311;
-  }
+  --footer-bg:        #0e0d0c;
 }
 
 /* ─── Global base ────────────────────────────────────────────────── */
@@ -116,7 +74,9 @@ html {
 }
 
 body {
-  background-color: var(--bg);
+  background:
+    radial-gradient(circle at 50% -10%, #23211f 0%, transparent 55%) no-repeat,
+    var(--bg);
   color: var(--text);
   margin: 0;
   font-family: var(--ff-sans);
@@ -174,18 +134,18 @@ strong {
   font-family: var(--ff-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text-dim);
   margin: 0;
 }
 
 .eyebrow::before {
   content: '';
-  width: 1.25rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
+  width: 4px;
+  height: 0.95em;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────── */
@@ -198,7 +158,7 @@ strong {
   border-radius: 999px;
   font-family: var(--ff-sans);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -220,15 +180,44 @@ strong {
 }
 
 .btn--ghost {
-  background: transparent;
+  background: var(--bg-surface);
   color: var(--text-heading);
   border: 1px solid var(--border-mid);
 }
 
 .btn--ghost:hover {
   border-color: var(--accent-subtle-bd);
-  color: var(--accent);
+  background: var(--bg-raised);
 }
+
+/* App-style tile: charcoal card with a red leading bar */
+.tile {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.1rem 1.1rem 1.1rem 1.6rem;
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.wordmark {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+}
+
+.wordmark span { color: var(--accent); }
 
 .btn .material-symbols-outlined { font-size: 1.1rem; }
 

@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
   <div class="footer-inner">
     <div class="footer-brand">
       <p class="footer-name">Mike Roberts</p>
-      <p class="footer-tag">Building and securing AI agents. Atlanta, GA.</p>
+      <p class="footer-tag">iPhone apps and AI agents, built to be trusted. Atlanta, GA.</p>
     </div>
 
     <div class="footer-links">
@@ -36,8 +36,8 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     background: var(--footer-bg);
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    color: #b7c3be;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
     margin-top: auto;
   }
 
@@ -62,8 +62,9 @@ const year = new Date().getFullYear();
 
   .footer-name {
     font-family: var(--ff-display);
-    font-size: 1.75rem;
-    color: #f4f7f5;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-heading);
     margin: 0 0 0.25rem;
     line-height: 1.1;
   }
@@ -71,7 +72,7 @@ const year = new Date().getFullYear();
   .footer-tag {
     margin: 0;
     font-size: 0.9rem;
-    color: #8d9a95;
+    color: var(--text-dim);
   }
 
   .footer-links {
@@ -87,12 +88,12 @@ const year = new Date().getFullYear();
   .footer-email {
     font-family: var(--ff-mono);
     font-size: 0.95rem;
-    color: #4fe3bd;
+    color: var(--accent-text);
     text-decoration: none;
     transition: color 0.2s;
   }
 
-  .footer-email:hover { color: #7ff0d2; }
+  .footer-email:hover { color: var(--text-heading); }
 
   .footer-socials {
     display: flex;
@@ -105,22 +106,23 @@ const year = new Date().getFullYear();
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #b7c3be;
+    border: 1px solid var(--border-mid);
+    background: var(--bg-surface);
+    color: var(--text-muted);
     text-decoration: none;
     transition: color 0.2s, border-color 0.2s;
   }
 
   .social-link:hover {
-    color: #7ff0d2;
-    border-color: rgba(79, 227, 189, 0.4);
+    color: var(--text-heading);
+    border-color: var(--accent-subtle-bd);
   }
 
   .footer-base {
     max-width: 1180px;
     margin: 0 auto;
     padding: 1.25rem 1.25rem 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--border);
     box-sizing: border-box;
   }
 
@@ -133,6 +135,6 @@ const year = new Date().getFullYear();
     font-family: var(--ff-mono);
     font-size: 0.72rem;
     letter-spacing: 0.02em;
-    color: #6f7d78;
+    color: var(--text-dim);
   }
 </style>

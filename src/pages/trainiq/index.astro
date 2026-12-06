@@ -8,6 +8,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TrainIQ - Interval Timer for CrossFit and HIIT on iPhone</title>
+  <meta name="theme-color" content="#131211">
   <meta name="description" content="TrainIQ is an iPhone interval timer for AMRAP, EMOM, For Time, Tabata and custom intervals, with sound and voice cues. No account, no ads.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -77,11 +78,15 @@
       text-decoration: none;
     }
 
-    .back-nav__logo {
-      height: 2rem;
-      width: 2rem;
-      border-radius: 2px;
-      object-fit: cover;
+    .back-nav__mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--raised);
+      border: 1px solid rgba(239, 232, 221, 0.13);
+      color: var(--brand);
     }
 
     .back-nav__label {
@@ -102,8 +107,7 @@
       font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.08em;
-      color: var(--brand);
-      opacity: 0.7;
+      color: #f0705f;
     }
 
     /* ── Layout ──────────────────────────────────────────────────── */
@@ -271,7 +275,12 @@
   <nav class="back-nav" aria-label="Site navigation">
     <div class="back-nav__inner">
       <a href="/" class="back-nav__home" aria-label="Back to 5tocode.dev">
-        <img src="/img/logo.png" alt="5toCode" class="back-nav__logo" />
+        <span class="back-nav__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 2.8 4.5 5.6v5.9c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.6L12 2.8Z" />
+            <path d="m8.6 12 2.4 2.4 4.4-4.6" />
+          </svg>
+        </span>
         <span class="back-nav__label">5tocode.dev</span>
       </a>
       <span class="back-nav__app">TrainIQ</span>
