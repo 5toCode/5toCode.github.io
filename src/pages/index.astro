@@ -102,6 +102,7 @@ const apps = [
       { src: '/trainiq/assets/screenshots/work.png', alt: 'A TrainIQ work interval in progress, shown in red' },
     ],
     href: '/trainiq/',
+    store: 'https://apps.apple.com/us/app/trainiq-hiit-interval-timer/id6761770980',
   },
   {
     id: 'strengthiq',
@@ -109,7 +110,7 @@ const apps = [
     kind: 'Strength log',
     tag: 'A focused, private strength-training log. Track your core lifts, see progress over time, and get NSCA-informed weight suggestions for every set.',
     tiles: [
-      { label: 'Lifts',   value: '8',      unit: '',  note: 'Squat, bench, deadlift, clean and more' },
+      { label: 'Lifts',   value: '7',      unit: '',  note: 'Squat, bench, deadlift, press, row and more' },
       { label: '1RM',     value: 'NSCA',   unit: '',  note: 'Suggested loads and estimated 1RM' },
       { label: 'Storage', value: 'Local',  unit: '',  note: 'Workout data stays on your iPhone' },
     ],
@@ -118,6 +119,7 @@ const apps = [
       { src: '/strengthiq/assets/screenshots/history.png', alt: 'StrengthIQ squat history with a chart of estimated 1RM rising' },
     ],
     href: '/strengthiq/',
+    store: 'https://apps.apple.com/us/app/strengthiq-barbell-1rm-log/id6761685478',
   },
 ];
 
@@ -182,7 +184,7 @@ const lessons = [
           <h2 class="section__title">Two apps for training. <em>Your data stays on your phone.</em></h2>
           <p class="section__intro">
             I built both with AI coding tools, around one rule: your data stays on your device.
-            No accounts, no ads, nothing sent to a server.
+            No accounts, no ads, nothing sent to a server. Both are free on the App Store.
           </p>
         </header>
 
@@ -203,10 +205,11 @@ const lessons = [
                   ))}
                 </dl>
                 <div class="app-feature__actions">
-                  <a href={app.href} class="btn btn--primary">
-                    See {app.name.join('')}
-                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  <a href={app.store} class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                    Free on the App Store
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
                   </a>
+                  <a href={app.href} class="btn btn--ghost">About {app.name.join('')}</a>
                   <a href={`${app.href}support/`} class="text-link">Support</a>
                   <a href={`${app.href}privacy/`} class="text-link">Privacy</a>
                 </div>
