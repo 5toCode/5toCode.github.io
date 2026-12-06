@@ -14,7 +14,7 @@ Personal site for [Mike Roberts](https://www.5tocode.dev) — builds and writes 
 | Styling | [Tailwind CSS v4](https://tailwindcss.com) (CSS-first config) |
 | CMS | [TinaCMS](https://tina.io) — Git-backed, for writing content |
 | Deployment | GitHub Actions → GitHub Pages |
-| Fonts | Instrument Serif · Inter · JetBrains Mono |
+| Fonts | Space Grotesk · Inter · JetBrains Mono |
 | Icons | Material Symbols · Font Awesome 6 |
 
 ---
@@ -49,21 +49,23 @@ src/
 
 ## Design System
 
-Dark-first with a warm "paper" light mode, switched by the OS setting via `@media (prefers-color-scheme: light)` — no JavaScript, no toggle.
+The whole site shares the TrainIQ and StrengthIQ apps' look: warm charcoal, cream text and one signal red. It is dark only, like the apps.
 
-All colors are CSS custom properties in `src/styles/global.css`:
+Colors are CSS custom properties in `src/styles/global.css`. The app pages (`src/pages/trainiq/`, `src/pages/strengthiq/`) and their doc layouts use the same values.
 
-| Token | Dark | Light |
+| Token | Value | Use |
 |---|---|---|
-| `--bg` | `#0a0f0e` | `#f6f5f0` |
-| `--accent` | `#4fe3bd` (mint) | `#0a7a61` (deep teal) |
-| `--amber` | `#f3b54a` | `#9a5b00` — used only for "waiting on a human" states |
-| `--text-heading` | `#f4f7f5` | `#0b1311` |
-| `--text-muted` | `#9aa8a2` | `#55615c` |
+| `--bg` | `#131211` | Page background |
+| `--bg-surface` | `#1f1e1c` | Cards and tiles |
+| `--bg-raised` | `#2a2826` | Chips, raised controls |
+| `--text` | `#efe8dd` | Body text (cream) |
+| `--accent` | `#da4130` | The apps' red: buttons, tile bars, highlights |
+| `--accent-text` | `#f0705f` | Red for small text and links |
+| `--steel` | `#a9aeb5` | Secondary and completed states |
 
-Type: `--ff-display` (Instrument Serif, headlines), `--ff-sans` (Inter, body/UI), `--ff-mono` (JetBrains Mono, labels and data).
+Type: `--ff-display` (Space Grotesk, headings and wordmarks), `--ff-sans` (Inter, body and UI), `--ff-mono` (JetBrains Mono, labels).
 
-Shared helpers — `.container`, `.eyebrow`, `.btn--primary`, `.btn--ghost` — are defined globally. The footer stays dark in both modes.
+Shared helpers in `global.css`: `.container`, `.eyebrow`, `.btn--primary`, `.btn--ghost`, `.tile` (a card with the apps' red leading bar) and `.wordmark` (the "IQ" in red).
 
 ---
 
@@ -125,7 +127,7 @@ The workflow requires three secrets/variables set in the GitHub repo:
 
 | Route | Description |
 |---|---|
-| `/` | Homepage — hero, results, the four assistants, guardrails, about, lessons, writing, apps |
+| `/` | Homepage — hero, iPhone apps, AI results, the four assistants, guardrails, about, lessons, writing |
 | `/writing/` | Full article index |
 | `/writing/[slug]/` | Individual article |
 | `/TrainIQ/` | TrainIQ app landing page |

@@ -68,7 +68,9 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
   .article-cta__title {
     margin: 0;
     font-family: var(--ff-display);
-    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.3rem;
     line-height: 1.2;
     color: var(--text-heading);
   }
@@ -87,12 +89,12 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
     transition: color 0.2s;
   }
 
-  .back-link:hover { color: var(--accent-hi); }
+  .back-link:hover { color: var(--text-heading); }
 
   /* ── Article header ──────────────────────────────────────────── */
   .article-header { margin-bottom: 2.5rem; }
@@ -107,8 +109,8 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 
   .article-title {
     font-family: var(--ff-display);
-    font-size: clamp(2.25rem, 6vw, 3.5rem);
-    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.9rem);
+    font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.01em;
     color: var(--text-heading);
@@ -146,8 +148,9 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
   /* Headings */
   .article-body :global(h2) {
     font-family: var(--ff-display);
-    font-size: 2rem;
-    font-weight: 400;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--text-heading);
     margin: 2.5rem 0 1rem;
     line-height: 1.2;
@@ -164,13 +167,13 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 
   /* Links */
   .article-body :global(a) {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color 0.2s;
   }
 
-  .article-body :global(a:hover) { color: var(--accent-hi); }
+  .article-body :global(a:hover) { color: var(--text-heading); }
 
   /* Strong / bold */
   .article-body :global(strong) {
@@ -183,7 +186,7 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
     font-family: var(--ff-mono);
     font-size: 0.875em;
     background: var(--bg-section);
-    color: var(--accent);
+    color: var(--accent-text);
     padding: 0.15em 0.4em;
     border-radius: 3px;
     border: 1px solid var(--border);

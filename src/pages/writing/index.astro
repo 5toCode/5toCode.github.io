@@ -84,8 +84,8 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
 
   .writing-heading {
     font-family: var(--ff-display);
-    font-size: clamp(2.75rem, 8vw, 4.25rem);
-    font-weight: 400;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.05;
     color: var(--text-heading);
@@ -116,7 +116,7 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
     padding: 1.5rem 0;
   }
 
-  .post-link:hover .post-title { color: var(--accent); }
+  .post-link:hover .post-title { color: var(--accent-text); }
   .post-link:hover .post-rule  { background: var(--accent-subtle-bd); }
 
   .post-date {
@@ -130,8 +130,9 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
 
   .post-title {
     font-family: var(--ff-display);
-    font-size: 1.65rem;
-    font-weight: 400;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.25;
     color: var(--text-heading);
     margin: 0 0 0.5rem;
@@ -166,14 +167,14 @@ const posts = (await getCollection('writing', ({ data }) => data.draft !== true)
   }
 
   .rss-link {
-    color: var(--accent);
+    color: var(--accent-text);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s;
   }
 
   .rss-link:hover {
-    color: var(--accent-hi);
+    color: var(--text-heading);
     text-decoration: underline;
   }
 </style>
