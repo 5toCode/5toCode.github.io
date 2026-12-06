@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0a0f0e"/>
-  <path d="M16 5.5 8.5 8.3v5.9c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V8.3L16 5.5Z" fill="none" stroke="#4fe3bd" stroke-width="2" stroke-linejoin="round"/>
-  <path d="m12.6 14.7 2.4 2.4 4.4-4.6" fill="none" stroke="#4fe3bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 5tocode.dev mark: the header's shield, in the app palette. Filled so it stays legible at 16px. -->
+  <rect width="32" height="32" rx="8" fill="#131211"/>
+  <g transform="translate(0 1.5)">
+    <path d="M16 4.6 8 7.6v6.3c0 4.9 3.3 8.9 8 10.4 4.7-1.5 8-5.5 8-10.4V7.6L16 4.6Z" fill="#da4130"/>
+    <path d="m12.4 14.3 2.6 2.6 4.7-4.9" fill="none" stroke="#fff6ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
